@@ -1,0 +1,11 @@
+{
+  "dataset_content_hash": "38cc7be1392c33c1eb551e83c705ebf663f91da5464149e81fba192b9a36d45e",
+  "dataset_id": "38cc7be1392c33c1",
+  "development_experiment_id": "development-13eca0bbf74d2412",
+  "engine_version": "1.1.0-audited",
+  "final_gate_sha256": "414e9840f921b4fa3382ad9df36a97768ef0707d4ac7b5acbbfc52fe0a42564c",
+  "holdout_status": "LOCKED",
+  "maximum_strategy_output_date": "2023-12-29",
+  "status": "FROZEN",
+  "validation_experiment_id": "validation-58e510b2271a9cee"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "files_scanned": [
+    "src/quant_lab/research/features.py",
+    "src/quant_lab/research/eligibility.py",
+    "src/quant_lab/research/rebalance.py",
+    "src/quant_lab/strategies/etf_momentum_trend.py"
+  ],
+  "finding_count": 0,
+  "findings": [],
+  "allowed_future_usage": [
+    "research/diagnostics.py forward returns are post-decision evaluation only"
+  ]
+}

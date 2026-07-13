@@ -1,0 +1,75 @@
+{
+  "adjustment_method": "qfq_fixed_anchor_v1",
+  "anchors": {
+    "510300": {
+      "date": "2024-03-29",
+      "factor": 1.2078
+    },
+    "510500": {
+      "date": "2024-03-29",
+      "factor": 0.3211
+    }
+  },
+  "content_hash": "791e013f517c3f0b05a6af5d4e69a1008f8eb339d5a03266702badd6525a56c5",
+  "credential_present": true,
+  "credential_source": "environment",
+  "dataset_id": "791e013f517c3f0b",
+  "field_units": {
+    "amount": "CNY",
+    "prices": "CNY",
+    "source_amount": "thousand_CNY",
+    "source_vol": "hand",
+    "volume": "share"
+  },
+  "files": [
+    {
+      "path": "price_panel.csv",
+      "sha256": "ff4b4d6224007fc183504233718e3523323bd2f51495fab9996c7f3ea1d8b4f0",
+      "size_bytes": 25135
+    },
+    {
+      "path": "quality_report.json",
+      "sha256": "cb4f8f794ac029b20b7a309d1c9b682f74fde1efb96b4e2453ff4f966556913e",
+      "size_bytes": 313
+    },
+    {
+      "path": "lineage.json",
+      "sha256": "531c7f0b610e14fa07715a34748f606869c619a129761bdab33cd04c735915da",
+      "size_bytes": 740
+    }
+  ],
+  "formula": "qfq_fixed_anchor_v1",
+  "normalizer": "1.0",
+  "primary_provider": "Tushare",
+  "resolved_config": {
+    "absolute_tolerance": null,
+    "end_date": "2024-03-31",
+    "name": "etf_daily_phase1b",
+    "optional_cross_checks": [
+      "akshare_eastmoney"
+    ],
+    "primary_provider": "tushare",
+    "processed_root": "data/processed/etf_daily",
+    "raw_root": "data/raw",
+    "relative_tolerance": null,
+    "rounding_policy": "provider_native",
+    "run_root": "data/runs/etf_daily",
+    "sample_size": 10,
+    "schema_version": "3.0",
+    "start_date": "2024-01-01",
+    "symbols": [
+      "510300",
+      "510500"
+    ],
+    "tmp_root": "data/tmp",
+    "validator_provider": "tdxquant"
+  },
+  "schema_version": "3.0",
+  "source_snapshot_ids": [
+    "25cd7385b56efe89",
+    "2d6e7adf4ac6d39a",
+    "aff1fd62dc97b456",
+    "b2b322357d97f877",
+    "f912ce2d86ac3dd0"
+  ]
+}

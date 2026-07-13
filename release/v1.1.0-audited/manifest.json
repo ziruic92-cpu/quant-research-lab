@@ -1,0 +1,173 @@
+{
+  "bundled_files": [
+    {
+      "path": "configs/research/etf_momentum_trend_v1.1-audited.json",
+      "sha256": "3626efcca462754eed7f1063cd801a0f5cd3a01f08d9fb9d53c5216345601380",
+      "size_bytes": 1862
+    },
+    {
+      "path": "configs/research/etf_rotation_v1.json",
+      "sha256": "35cfe092450bb034aef64dc24f1daf59c297e85be222b5ce33ea43d9d8289708",
+      "size_bytes": 10840
+    },
+    {
+      "path": "data/processed/etf_daily/request=4bf1e0b7ace8339a/dataset=791e013f517c3f0b/manifest.json",
+      "sha256": "6fe17c7a183f3715723447d73e608d8960a6d59b6efda34361a77eb4b710b927",
+      "size_bytes": 1926
+    },
+    {
+      "path": "artifacts/diagnostics/research_data_date_mismatch/20210208_targeted_requery.json",
+      "sha256": "a13066fc0ff53f01ba4de439bc32542c7680ba26d542a63e0f78ea3512f97576",
+      "size_bytes": 6658
+    },
+    {
+      "path": "artifacts/diagnostics/research_data_date_mismatch/audit_summary.json",
+      "sha256": "d9c0ed5fbbd77b90e731803c221911e91e57e92c1cf7ba7e855a2ffa0c13bdeb",
+      "size_bytes": 6093
+    },
+    {
+      "path": "artifacts/diagnostics/research_data_date_mismatch/evidence_manifest.json",
+      "sha256": "7e2b4555726042228d03ae820cdd06fc5b7a812424c6f4ac6629e87bdeaae1b8",
+      "size_bytes": 1489
+    },
+    {
+      "path": "artifacts/diagnostics/research_data_date_mismatch/phase3a_freeze_record.json",
+      "sha256": "005b05349de5e8bc71854ffe0209e6213271158b88aa069bb37fbcc32596fc89",
+      "size_bytes": 963
+    },
+    {
+      "path": "artifacts/diagnostics/research_data_date_mismatch/targeted_requeries.json",
+      "sha256": "0fd86cc4590d567af50a4bd4cd50c981018fbd6fd69ca3b97cdea23c0cc6d1b3",
+      "size_bytes": 32875
+    },
+    {
+      "path": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json",
+      "sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5",
+      "size_bytes": 10063
+    },
+    {
+      "path": "artifacts/diagnostics/research_data_date_mismatch/verified_orphans.json",
+      "sha256": "afde7243d471ab4f11140186dee1109517fa268681b8cc6107b708e08f80c3ef",
+      "size_bytes": 156
+    },
+    {
+      "path": "artifacts/audit/phase4a/_SUCCESS",
+      "sha256": "be86e3d55d757d586e3729625a3981ad3a861f5aa61f7226f58cbd15bf0269df",
+      "size_bytes": 63
+    },
+    {
+      "path": "artifacts/audit/phase4a/lookahead_audit.json",
+      "sha256": "c8c58038f7bc32b289d1aab56498438dd23825b9d4bf7f477156ecdafbbffecd",
+      "size_bytes": 401
+    },
+    {
+      "path": "artifacts/audit/phase4a/phase4a_freeze_record.json",
+      "sha256": "0a942b733fbdd371740a3c19211bc196f23bce54d43c8518796b2cffbde66912",
+      "size_bytes": 485
+    },
+    {
+      "path": "artifacts/audit/phase4a/risk_register.csv",
+      "sha256": "ad98f318f3b2cf5db59e6ed899b1fec58b8afa3ffe8f310e89473d0c1a8d7542",
+      "size_bytes": 5232
+    },
+    {
+      "path": "artifacts/audit/phase4a/final/final_gate.json",
+      "sha256": "414e9840f921b4fa3382ad9df36a97768ef0707d4ac7b5acbbfc52fe0a42564c",
+      "size_bytes": 3597
+    },
+    {
+      "path": "artifacts/audit/phase4a/corporate_actions/corporate_action_audit.json",
+      "sha256": "1af209afda4cb8d8ec51b4339e4219c265f669b1d1e49754e49fe405d9189c66",
+      "size_bytes": 243
+    },
+    {
+      "path": "artifacts/audit/phase4a/corporate_actions/event_book.json",
+      "sha256": "fba99f088c811b8277e90567d430dbb7b4fa9d80b3d93b55cb65a24b58ba138a",
+      "size_bytes": 13916
+    },
+    {
+      "path": "artifacts/audit/phase4a/corporate_actions/event_inventory.csv",
+      "sha256": "17a425c3d4a73aacb0beb57a01ce256aa2c442e18190fd40ba9aca6ce56a427c",
+      "size_bytes": 5037
+    },
+    {
+      "path": "artifacts/audit/phase4a/buy_hold/development.json",
+      "sha256": "eca791417bfd3225c393f229d712a6356e4daf650d9e3c3660c85f971a720328",
+      "size_bytes": 285
+    },
+    {
+      "path": "artifacts/audit/phase4a/buy_hold/validation.json",
+      "sha256": "631f4f63bb75f2eb2d50b27d66f08fd915aed3449c77b73bd50bd03392c46a8e",
+      "size_bytes": 285
+    },
+    {
+      "path": "artifacts/audit/phase4a/stress/development.json",
+      "sha256": "e77068f379cf19dc5100a9986b58e054d1bfd995965f5750ee887045167591d9",
+      "size_bytes": 720
+    },
+    {
+      "path": "artifacts/audit/phase4a/stress/validation.json",
+      "sha256": "e8ee1fb1011a53623247fc8b70739455a88253ee2a3cf48a3f983a27a1204f84",
+      "size_bytes": 722
+    }
+  ],
+  "engine_version": "1.1.0-audited",
+  "git_policy": {
+    "generated_experiments_in_git": false,
+    "market_data_in_git": false,
+    "small_audit_evidence_in_git": true,
+    "third_party_documents_in_git": false
+  },
+  "local_reproduction_files": [
+    {
+      "path": "data/research/etf_rotation_v1/processed/request=7389ca5cff9e5b64/dataset=38cc7be1392c33c1/_SUCCESS",
+      "sha256": "5963977da4c2cb333a978aa0daa86f36234831cd8bc416443ca9087268bc8645",
+      "size_bytes": 10
+    },
+    {
+      "path": "data/research/etf_rotation_v1/processed/request=7389ca5cff9e5b64/dataset=38cc7be1392c33c1/manifest.json",
+      "sha256": "b4c56481e585fd78bc284be8eeeb7ff917b0e0d0ed636cb22910b80516067897",
+      "size_bytes": 30251
+    },
+    {
+      "path": "outputs/research/etf_momentum_trend_v1.1-audited/development-13eca0bbf74d2412/_SUCCESS",
+      "sha256": "5963977da4c2cb333a978aa0daa86f36234831cd8bc416443ca9087268bc8645",
+      "size_bytes": 10
+    },
+    {
+      "path": "outputs/research/etf_momentum_trend_v1.1-audited/development-13eca0bbf74d2412/experiment_manifest.json",
+      "sha256": "39f1978b39befbc2822d2c5ff68ad23bbaba0a82e64ba0c370a93ae7721580db",
+      "size_bytes": 4019
+    },
+    {
+      "path": "outputs/research/etf_momentum_trend_v1.1-audited/validation-58e510b2271a9cee/_SUCCESS",
+      "sha256": "5963977da4c2cb333a978aa0daa86f36234831cd8bc416443ca9087268bc8645",
+      "size_bytes": 10
+    },
+    {
+      "path": "outputs/research/etf_momentum_trend_v1.1-audited/validation-58e510b2271a9cee/experiment_manifest.json",
+      "sha256": "d185df5c6e7070ca7f2ccce08ce4e1370b0a10e394289f8fa9407af2e7b3f777",
+      "size_bytes": 4016
+    }
+  ],
+  "package_version": "1.1.0",
+  "phase3a": {
+    "content_hash": "38cc7be1392c33c1eb551e83c705ebf663f91da5464149e81fba192b9a36d45e",
+    "data_in_git": false,
+    "dataset_id": "38cc7be1392c33c1"
+  },
+  "phase4a": {
+    "conclusion": "Phase 4A PASSED / BACKTEST TRUSTWORTHY FOR DAILY-BAR RESEARCH",
+    "experiments": {
+      "development": "development-13eca0bbf74d2412",
+      "validation": "validation-58e510b2271a9cee"
+    },
+    "holdout_status": "LOCKED",
+    "maximum_strategy_output_date": "2023-12-29",
+    "research_conclusion": "BASELINE NOT SUPPORTED",
+    "status": "PASSED"
+  },
+  "release_date": "2026-07-13",
+  "release_label": "v1.1.0-audited",
+  "schema_version": "1.0"
+}

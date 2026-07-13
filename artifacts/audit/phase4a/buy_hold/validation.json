@@ -1,0 +1,11 @@
+{
+  "adj_factor_tick": 0.0001,
+  "derived_tolerance": 0.001205095530183388,
+  "end_date": "2023-12-29",
+  "events_applied": 1,
+  "max_absolute_nav_difference": 0.0002456211341098635,
+  "raw_price_tick": 0.001,
+  "start_date": "2022-02-09",
+  "status": "PASSED",
+  "symbol": "510300"
+}

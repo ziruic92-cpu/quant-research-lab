@@ -1,0 +1,37 @@
+{
+  "strategy_name": "etf_momentum_trend_v1",
+  "strategy_version": "1.0.2",
+  "implementation_revision_reason": "Add corporate-action share conversion and pending-order adjustment required for raw-price account accounting; baseline investment parameters are unchanged.",
+  "phase3a_dataset_id": "38cc7be1392c33c1",
+  "phase3a_content_hash": "38cc7be1392c33c1eb551e83c705ebf663f91da5464149e81fba192b9a36d45e",
+  "momentum_lookback": 60,
+  "momentum_skip": 5,
+  "trend_lookback": 120,
+  "liquidity_lookback": 20,
+  "minimum_average_amount_cny": 20000000.0,
+  "rebalance_frequency": "weekly",
+  "top_n": 3,
+  "weighting": "equal_weight_fixed_slot",
+  "long_only": true,
+  "allow_leverage": false,
+  "allow_short": false,
+  "execution_rule": "t_plus_1_raw_open",
+  "mark_to_market": "raw_close",
+  "apply_corporate_actions": true,
+  "lot_size": 1,
+  "account": {
+    "initial_cash": 1000000.0,
+    "commission_rate": 0.0003,
+    "slippage_bps": 5.0,
+    "periods_per_year": 252
+  },
+  "benchmarks": {
+    "primary": "510300",
+    "secondary": "dynamic_available_equal_weight"
+  },
+  "splits": {
+    "development": ["2018-01-01", "2021-12-31"],
+    "validation": ["2022-01-01", "2023-12-31"],
+    "holdout": ["2024-01-01", "2026-07-10"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "data": {
+    "source": "synthetic",
+    "symbols": ["AAA", "BBB", "CCC", "DDD", "EEE"],
+    "periods": 260,
+    "seed": 42
+  },
+  "factors": {
+    "factor_cols": ["mom_20d", "rev_5d", "vol_20d", "ma_ratio_5_20", "rsi_14d"]
+  },
+  "labels": {
+    "horizon": 5,
+    "forward_return_col": "fwd_ret_5d"
+  },
+  "backtest": {
+    "mode": "long_only",
+    "quantile": 0.3,
+    "transaction_cost_bps": 10
+  }
+}

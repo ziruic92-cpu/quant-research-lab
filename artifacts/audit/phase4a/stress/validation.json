@@ -1,0 +1,22 @@
+{
+  "baseline_total_return": -0.14232332681484117,
+  "fill_count": 226,
+  "profile": {
+    "commission_rate": 0.0003,
+    "minimum_commission_per_order": 5.0,
+    "slippage_formula": "10 + 20 * sqrt(participation / 10%) bps"
+  },
+  "reference_ledger": {
+    "max_cash_difference_cny": 2.4715518520679325e-10,
+    "max_equity_difference_cny": 3.4924596548080444e-10,
+    "max_market_value_difference_cny": 2.3283064365386963e-10,
+    "max_nav_difference": 4.440892098500626e-16,
+    "max_position_difference": 0,
+    "max_receivable_difference_cny": 0.0,
+    "status": "PASSED"
+  },
+  "split": "validation",
+  "status": "PASSED",
+  "stress_terminal_nav": 0.8540616318213645,
+  "stress_total_return": -0.14593836817863548
+}

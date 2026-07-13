@@ -1,0 +1,90 @@
+# Python environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.token
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+
+# Market data is local and reproducible from provider snapshots.
+data/*
+!data/README.md
+!data/processed/
+data/processed/*
+!data/processed/etf_daily/
+data/processed/etf_daily/*
+!data/processed/etf_daily/request=4bf1e0b7ace8339a/
+data/processed/etf_daily/request=4bf1e0b7ace8339a/*
+!data/processed/etf_daily/request=4bf1e0b7ace8339a/dataset=791e013f517c3f0b/
+data/processed/etf_daily/request=4bf1e0b7ace8339a/dataset=791e013f517c3f0b/*
+!data/processed/etf_daily/request=4bf1e0b7ace8339a/dataset=791e013f517c3f0b/manifest.json
+
+# Generated reports and experiments
+outputs/
+reports/
+notebooks/.ipynb_checkpoints/
+*.log
+
+# Keep only the small evidence set required by tests and the audited release.
+artifacts/**
+!artifacts/diagnostics/
+!artifacts/diagnostics/research_data_date_mismatch/
+!artifacts/diagnostics/research_data_date_mismatch/20210208_targeted_requery.json
+!artifacts/diagnostics/research_data_date_mismatch/audit_summary.json
+!artifacts/diagnostics/research_data_date_mismatch/evidence_manifest.json
+!artifacts/diagnostics/research_data_date_mismatch/phase3a_freeze_record.json
+!artifacts/diagnostics/research_data_date_mismatch/targeted_requeries.json
+!artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json
+!artifacts/diagnostics/research_data_date_mismatch/verified_orphans.json
+!artifacts/audit/
+!artifacts/audit/phase4a/
+!artifacts/audit/phase4a/_SUCCESS
+!artifacts/audit/phase4a/lookahead_audit.json
+!artifacts/audit/phase4a/phase4a_freeze_record.json
+!artifacts/audit/phase4a/risk_register.csv
+!artifacts/audit/phase4a/final/
+!artifacts/audit/phase4a/final/final_gate.json
+!artifacts/audit/phase4a/corporate_actions/
+!artifacts/audit/phase4a/corporate_actions/corporate_action_audit.json
+!artifacts/audit/phase4a/corporate_actions/event_book.json
+!artifacts/audit/phase4a/corporate_actions/event_inventory.csv
+!artifacts/audit/phase4a/buy_hold/
+!artifacts/audit/phase4a/buy_hold/development.json
+!artifacts/audit/phase4a/buy_hold/validation.json
+!artifacts/audit/phase4a/stress/
+!artifacts/audit/phase4a/stress/development.json
+!artifacts/audit/phase4a/stress/validation.json
+
+# Downloaded references and personal study-session binaries stay local.
+docs/reading_materials/html/
+docs/reading_materials/pdf/
+docs/study_sessions/*.docx
+
+# Agent-local planning notes are not release documentation.
+/task_plan.md
+/findings.md
+/progress.md

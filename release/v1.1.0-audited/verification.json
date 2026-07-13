@@ -1,0 +1,52 @@
+{
+  "release_label": "v1.1.0-audited",
+  "status": "PASSED",
+  "verified_at_utc": "2026-07-13T07:35:54.0659787Z",
+  "environment": {
+    "python_version": "3.12.6",
+    "source": "clean_git_index_snapshot",
+    "installation": "offline_wheelhouse",
+    "network_required": false,
+    "package_version": "1.1.0",
+    "locked_dependency_count": 21
+  },
+  "tests": {
+    "unittest_count": 144,
+    "unittest_status": "PASSED",
+    "compileall_status": "PASSED"
+  },
+  "demos": {
+    "momentum_smoke": "PASSED",
+    "factor_research_demo": "PASSED",
+    "backtest_demo": "PASSED",
+    "console_entry_point": "PASSED"
+  },
+  "repository_snapshot": {
+    "tracked_file_count": 187,
+    "credential_literals_found": 0,
+    "oversized_files_found": 0
+  },
+  "release_manifest": {
+    "bundled_file_count": 22,
+    "local_reproduction_file_count": 6,
+    "status": "PASSED"
+  },
+  "phase4a_reproduction": {
+    "status": "PASSED",
+    "network_attempts": 0,
+    "development": {
+      "experiment_id": "development-13eca0bbf74d2412",
+      "frozen_hash": "eb44f9636bb18d669965c3805270134505e4b814e1df336266d568c16d21f6d6",
+      "reproduced_hash": "eb44f9636bb18d669965c3805270134505e4b814e1df336266d568c16d21f6d6",
+      "match": true
+    },
+    "validation": {
+      "experiment_id": "validation-58e510b2271a9cee",
+      "frozen_hash": "62392f46f2618c8c62cd5489f7ea2506babe4bd5699f953725559482e2a64a8b",
+      "reproduced_hash": "62392f46f2618c8c62cd5489f7ea2506babe4bd5699f953725559482e2a64a8b",
+      "match": true
+    }
+  },
+  "holdout_status": "LOCKED",
+  "research_conclusion": "BASELINE NOT SUPPORTED"
+}

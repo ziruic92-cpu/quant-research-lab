@@ -1,0 +1,67 @@
+{
+  "dataset": {
+    "name": "etf_rotation_v1",
+    "start_date": "2018-01-01",
+    "end_date": "2026-07-10",
+    "frequency": "daily"
+  },
+  "universe": {
+    "source": "predeclared_candidate_universe_verified_by_tushare_fund_basic",
+    "survivorship_bias_eliminated": false,
+    "symbols": [
+      {"symbol": "510300", "ts_code": "510300.SH", "verified_name": "华泰柏瑞沪深300ETF", "verified_list_date": "2012-05-28", "delist_date": null, "exposure": "CN large-cap broad market", "cross_border": false, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"},
+      {"symbol": "510500", "ts_code": "510500.SH", "verified_name": "南方中证500ETF", "verified_list_date": "2013-03-15", "delist_date": null, "exposure": "CN mid-cap broad market", "cross_border": false, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"},
+      {"symbol": "159915", "ts_code": "159915.SZ", "verified_name": "易方达创业板ETF", "verified_list_date": "2011-12-09", "delist_date": null, "exposure": "ChiNext growth", "cross_border": false, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"},
+      {"symbol": "512100", "ts_code": "512100.SH", "verified_name": "南方中证1000ETF", "verified_list_date": "2016-11-04", "delist_date": null, "exposure": "CN small-cap broad market", "cross_border": false, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"},
+      {"symbol": "512880", "ts_code": "512880.SH", "verified_name": "国泰中证全指证券公司ETF", "verified_list_date": "2016-08-08", "delist_date": null, "exposure": "CN securities industry", "cross_border": false, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"},
+      {"symbol": "512660", "ts_code": "512660.SH", "verified_name": "国泰中证军工ETF", "verified_list_date": "2016-08-08", "delist_date": null, "exposure": "CN defense industry", "cross_border": false, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"},
+      {"symbol": "512480", "ts_code": "512480.SH", "verified_name": "国联安中证全指半导体产品与设备ETF", "verified_list_date": "2019-06-12", "delist_date": null, "exposure": "CN semiconductor industry", "cross_border": false, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"},
+      {"symbol": "518880", "ts_code": "518880.SH", "verified_name": "华安易富黄金ETF", "verified_list_date": "2013-07-29", "delist_date": null, "exposure": "gold commodity", "cross_border": false, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"},
+      {"symbol": "511010", "ts_code": "511010.SH", "verified_name": "国泰上证5年期国债ETF", "verified_list_date": "2013-03-25", "delist_date": null, "exposure": "CN government bond", "cross_border": false, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"},
+      {"symbol": "513100", "ts_code": "513100.SH", "verified_name": "国泰纳斯达克100ETF(QDII)", "verified_list_date": "2013-05-15", "delist_date": null, "exposure": "Nasdaq-100 cross-border", "cross_border": true, "metadata_source": "Tushare fund_basic", "metadata_evidence_file": "artifacts/diagnostics/research_data_date_mismatch/universe_metadata.json", "metadata_evidence_sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5", "verification_status": "VERIFIED", "effective_coverage_rule": "max(configured_research_start, verified_list_date, first_valid_fund_daily_date)"}
+    ]
+  },
+  "provider": {"primary": "tushare", "token_env_var": "TUSHARE_TOKEN", "date_chunk_years": 1},
+  "alignment": {
+    "allow_controlled_factor_fill": true,
+    "evidence_manifest": {"path": "artifacts/diagnostics/research_data_date_mismatch/evidence_manifest.json", "sha256": "7e2b4555726042228d03ae820cdd06fc5b7a812424c6f4ac6629e87bdeaae1b8"},
+    "audit": {"path": "artifacts/diagnostics/research_data_date_mismatch/audit_summary.json", "sha256": "d9c0ed5fbbd77b90e731803c221911e91e57e92c1cf7ba7e855a2ffa0c13bdeb"},
+    "verified_orphans": [
+      {"ts_code": "159915.SZ", "date": "2021-02-08", "classification": "VERIFIED_ORPHAN_ADJUSTMENT", "action": "exclude_adjustment_only_record", "reason": "fund_adj exists without fund_daily OHLC; targeted requery matches the saved snapshot; the factor equals the previous valid price-day factor; no synthetic price row is required", "evidence_file": "artifacts/diagnostics/research_data_date_mismatch/targeted_requeries.json", "evidence_sha256": "0fd86cc4590d567af50a4bd4cd50c981018fbd6fd69ca3b97cdea23c0cc6d1b3", "audit_file": "artifacts/diagnostics/research_data_date_mismatch/audit_summary.json", "audit_sha256": "d9c0ed5fbbd77b90e731803c221911e91e57e92c1cf7ba7e855a2ffa0c13bdeb"},
+      {"ts_code": "512100.SH", "date": "2022-09-02", "classification": "VERIFIED_ORPHAN_ADJUSTMENT", "action": "exclude_adjustment_only_record", "reason": "fund_adj exists without fund_daily OHLC; targeted requery matches the saved snapshot; the factor equals the previous valid price-day factor and the next price bar exposes the subsequent factor; no synthetic price row is required", "evidence_file": "artifacts/diagnostics/research_data_date_mismatch/targeted_requeries.json", "evidence_sha256": "0fd86cc4590d567af50a4bd4cd50c981018fbd6fd69ca3b97cdea23c0cc6d1b3", "audit_file": "artifacts/diagnostics/research_data_date_mismatch/audit_summary.json", "audit_sha256": "d9c0ed5fbbd77b90e731803c221911e91e57e92c1cf7ba7e855a2ffa0c13bdeb"},
+      {"ts_code": "512480.SH", "date": "2021-03-26", "classification": "VERIFIED_ORPHAN_ADJUSTMENT", "action": "exclude_adjustment_only_record", "reason": "fund_adj exists without fund_daily OHLC; targeted requery matches the saved snapshot; the factor equals the previous valid price-day factor and the next price bar exposes the subsequent factor; no synthetic price row is required", "evidence_file": "artifacts/diagnostics/research_data_date_mismatch/targeted_requeries.json", "evidence_sha256": "0fd86cc4590d567af50a4bd4cd50c981018fbd6fd69ca3b97cdea23c0cc6d1b3", "audit_file": "artifacts/diagnostics/research_data_date_mismatch/audit_summary.json", "audit_sha256": "d9c0ed5fbbd77b90e731803c221911e91e57e92c1cf7ba7e855a2ffa0c13bdeb"},
+      {"ts_code": "513100.SH", "date": "2022-01-13", "classification": "VERIFIED_ORPHAN_ADJUSTMENT", "action": "exclude_adjustment_only_record", "reason": "fund_adj exists without fund_daily OHLC; targeted requery matches the saved snapshot; the factor equals the previous valid price-day factor and the next price bar exposes the subsequent factor; no synthetic price row is required", "evidence_file": "artifacts/diagnostics/research_data_date_mismatch/targeted_requeries.json", "evidence_sha256": "0fd86cc4590d567af50a4bd4cd50c981018fbd6fd69ca3b97cdea23c0cc6d1b3", "audit_file": "artifacts/diagnostics/research_data_date_mismatch/audit_summary.json", "audit_sha256": "d9c0ed5fbbd77b90e731803c221911e91e57e92c1cf7ba7e855a2ffa0c13bdeb"}
+    ]
+  },
+  "quality": {"minimum_history_days": 200, "allow_internal_missing_trading_days": 0},
+  "eligibility": {"liquidity_lookback": 20, "minimum_average_amount_cny": 20000000.0},
+  "baseline": {
+    "momentum_lookback": 60,
+    "momentum_skip": 5,
+    "trend_lookback": 120,
+    "rebalance_frequency": "weekly",
+    "top_n": 3,
+    "weighting": "equal_weight",
+    "long_only": true
+  },
+  "splits": {
+    "development": ["2018-01-01", "2021-12-31"],
+    "validation": ["2022-01-01", "2023-12-31"],
+    "holdout": ["2024-01-01", "2026-07-10"]
+  },
+  "sensitivity": {
+    "momentum_lookback": [20, 60, 120],
+    "trend_lookback": [60, 120, 200],
+    "top_n": [1, 3, 5],
+    "rebalance_frequency": ["weekly", "monthly"],
+    "cost_multipliers": [0.5, 1.0, 2.0, 4.0],
+    "execution_delay_days": [1, 2]
+  },
+  "paths": {
+    "raw_root": "data/research/etf_rotation_v1/raw",
+    "processed_root": "data/research/etf_rotation_v1/processed",
+    "run_root": "data/research/etf_rotation_v1/runs",
+    "tmp_root": "data/research/etf_rotation_v1/tmp"
+  },
+  "schema_version": "3.0-research.2"
+}

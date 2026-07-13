@@ -1,0 +1,21 @@
+{
+  "phase": "Phase 3A Research Data Gate",
+  "status": "PASSED",
+  "freeze_status": "FROZEN_BY_HASH",
+  "dataset_id": "38cc7be1392c33c1",
+  "content_hash": "38cc7be1392c33c1eb551e83c705ebf663f91da5464149e81fba192b9a36d45e",
+  "config_sha256": "35cfe092450bb034aef64dc24f1daf59c297e85be222b5ce33ea43d9d8289708",
+  "evidence_manifest_sha256": "7e2b4555726042228d03ae820cdd06fc5b7a812424c6f4ac6629e87bdeaae1b8",
+  "online_identity_sha256": "74fc337ff31811e00964791576131507487d79f56ffee1cfa7c9c83c5ce6ae1a",
+  "online_offline_comparison_sha256": "b08a3b02ae981c1330f4a84f40152c7feb5d38eaec3c7bb99263dee0a5157086",
+  "online_offline_identity_equal": true,
+  "offline_network_attempts": 0,
+  "unittest_count": 78,
+  "unittest_status": "PASS",
+  "compileall_status": "PASS",
+  "phase1b_identity_status": "UNCHANGED",
+  "phase2a_execution_semantics": "t_plus_1_raw_open",
+  "credential_literal_scan": "PASS",
+  "strategy_executed": false,
+  "phase3b_permitted": true
+}

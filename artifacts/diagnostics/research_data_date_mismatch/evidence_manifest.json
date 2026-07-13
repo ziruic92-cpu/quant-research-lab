@@ -1,0 +1,38 @@
+{
+  "manifest_version": "1",
+  "generated_at_utc": "2026-07-12T09:16:36.6535942Z",
+  "evidence_files": [
+    {
+      "path": "20210208_targeted_requery.json",
+      "sha256": "a13066fc0ff53f01ba4de439bc32542c7680ba26d542a63e0f78ea3512f97576",
+      "size_bytes": 6658,
+      "source_generated_at_utc": "2026-07-12T09:12:05.9956295Z",
+      "record_count": 1,
+      "evidence_role": "targeted online requery for 159915.SZ on 2021-02-08"
+    },
+    {
+      "path": "targeted_requeries.json",
+      "sha256": "0fd86cc4590d567af50a4bd4cd50c981018fbd6fd69ca3b97cdea23c0cc6d1b3",
+      "size_bytes": 32875,
+      "source_generated_at_utc": "2026-07-12T09:12:06.5806926Z",
+      "record_count": 4,
+      "evidence_role": "complete targeted online requery evidence for all date mismatches"
+    },
+    {
+      "path": "verified_orphans.json",
+      "sha256": "afde7243d471ab4f11140186dee1109517fa268681b8cc6107b708e08f80c3ef",
+      "size_bytes": 156,
+      "source_generated_at_utc": "2026-07-12T09:12:06.5816929Z",
+      "record_count": 4,
+      "evidence_role": "machine-readable candidate orphan keys produced by targeted verification"
+    },
+    {
+      "path": "universe_metadata.json",
+      "sha256": "fe4089b785f1641ad4fac5375525c32e26388531e0472df9340ace2797937de5",
+      "size_bytes": 10063,
+      "source_generated_at_utc": "2026-07-12T09:12:06.9270634Z",
+      "record_count": 10,
+      "evidence_role": "Tushare fund_basic metadata for the predeclared research universe"
+    }
+  ]
+}

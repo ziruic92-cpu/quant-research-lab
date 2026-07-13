@@ -1,0 +1,11 @@
+symbols:
+  - AAA
+  - BBB
+  - CCC
+  - DDD
+  - EEE
+periods: 180
+momentum_lookback: 20
+forward_horizon: 5
+top_quantile: 0.4
+transaction_cost_bps: 10

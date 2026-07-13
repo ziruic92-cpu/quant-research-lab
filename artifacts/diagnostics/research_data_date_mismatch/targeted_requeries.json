@@ -1,0 +1,1276 @@
+[
+  {
+    "symbol": "159915.SZ",
+    "target_date": "2021-02-08",
+    "query": {
+      "ts_code": "159915.SZ",
+      "start_date": "20210201",
+      "end_date": "20210215"
+    },
+    "trade_calendar_is_open": 1,
+    "fund_daily_target_exists": false,
+    "fund_adj_target_exists": true,
+    "previous_actual_price_date": "20210205",
+    "next_actual_price_date": "20210209",
+    "previous_factor": 1.0,
+    "orphan_factor": 1.0,
+    "next_factor": 1.0,
+    "fund_daily_snapshot_match": true,
+    "fund_adj_snapshot_match": true,
+    "verified_orphan_adjustment": true,
+    "fund_basic": [
+      {
+        "ts_code": "159915.SZ",
+        "name": "易方达创业板ETF",
+        "management": "易方达基金管理有限公司",
+        "custodian": "中国工商银行股份有限公司",
+        "fund_type": "股票型",
+        "found_date": "20110920",
+        "due_date": null,
+        "list_date": "20111209",
+        "issue_date": "20110815",
+        "delist_date": null,
+        "issue_amount": 5.6168,
+        "m_fee": 0.15,
+        "c_fee": 0.05,
+        "duration_year": null,
+        "p_value": 1.0,
+        "min_amount": 0.1,
+        "exp_return": null,
+        "benchmark": "创业板指数P×100%",
+        "status": "L",
+        "invest_type": "被动指数型",
+        "type": "股票型",
+        "trustee": null,
+        "purc_startdate": "20111209",
+        "redm_startdate": "20111209",
+        "market": "E"
+      }
+    ],
+    "fund_daily": [
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210210",
+        "pre_close": 3.222,
+        "open": 3.23,
+        "high": 3.309,
+        "low": 3.195,
+        "close": 3.293,
+        "change": 0.071,
+        "pct_chg": 2.2036,
+        "vol": 2423153.53,
+        "amount": 791269.875
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210209",
+        "pre_close": 3.084,
+        "open": 3.171,
+        "high": 3.223,
+        "low": 3.163,
+        "close": 3.222,
+        "change": 0.138,
+        "pct_chg": 4.4747,
+        "vol": 2343911.94,
+        "amount": 749138.282
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210205",
+        "pre_close": 3.098,
+        "open": 3.102,
+        "high": 3.144,
+        "low": 3.08,
+        "close": 3.084,
+        "change": -0.014,
+        "pct_chg": -0.4519,
+        "vol": 1967701.64,
+        "amount": 612708.347
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210204",
+        "pre_close": 3.106,
+        "open": 3.09,
+        "high": 3.134,
+        "low": 3.048,
+        "close": 3.098,
+        "change": -0.008,
+        "pct_chg": -0.2576,
+        "vol": 2097696.85,
+        "amount": 648337.306
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210203",
+        "pre_close": 3.118,
+        "open": 3.128,
+        "high": 3.16,
+        "low": 3.105,
+        "close": 3.106,
+        "change": -0.012,
+        "pct_chg": -0.3849,
+        "vol": 2202237.47,
+        "amount": 690037.294
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210202",
+        "pre_close": 3.056,
+        "open": 3.062,
+        "high": 3.12,
+        "low": 3.023,
+        "close": 3.118,
+        "change": 0.062,
+        "pct_chg": 2.0288,
+        "vol": 2701434.32,
+        "amount": 833896.286
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210201",
+        "pre_close": 3.029,
+        "open": 3.024,
+        "high": 3.08,
+        "low": 3.001,
+        "close": 3.056,
+        "change": 0.027,
+        "pct_chg": 0.8914,
+        "vol": 2008111.05,
+        "amount": 613122.878
+      }
+    ],
+    "fund_adj": [
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210210",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210209",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210208",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210205",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210204",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210203",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210202",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "159915.SZ",
+        "trade_date": "20210201",
+        "adj_factor": 1.0
+      }
+    ],
+    "trade_calendar": [
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210215",
+        "is_open": 0,
+        "pretrade_date": "20210210"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210214",
+        "is_open": 0,
+        "pretrade_date": "20210210"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210213",
+        "is_open": 0,
+        "pretrade_date": "20210210"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210212",
+        "is_open": 0,
+        "pretrade_date": "20210210"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210211",
+        "is_open": 0,
+        "pretrade_date": "20210210"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210210",
+        "is_open": 1,
+        "pretrade_date": "20210209"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210209",
+        "is_open": 1,
+        "pretrade_date": "20210208"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210208",
+        "is_open": 1,
+        "pretrade_date": "20210205"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210207",
+        "is_open": 0,
+        "pretrade_date": "20210205"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210206",
+        "is_open": 0,
+        "pretrade_date": "20210205"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210205",
+        "is_open": 1,
+        "pretrade_date": "20210204"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210204",
+        "is_open": 1,
+        "pretrade_date": "20210203"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210203",
+        "is_open": 1,
+        "pretrade_date": "20210202"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210202",
+        "is_open": 1,
+        "pretrade_date": "20210201"
+      },
+      {
+        "exchange": "SZSE",
+        "cal_date": "20210201",
+        "is_open": 1,
+        "pretrade_date": "20210129"
+      }
+    ],
+    "saved_daily_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_daily\\symbol=159915.SZ\\snapshot=1bfc966116ddcac2",
+    "saved_adj_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_adj\\symbol=159915.SZ\\snapshot=1873de639cd272b2"
+  },
+  {
+    "symbol": "512100.SH",
+    "target_date": "2022-09-02",
+    "query": {
+      "ts_code": "512100.SH",
+      "start_date": "20220826",
+      "end_date": "20220909"
+    },
+    "trade_calendar_is_open": 1,
+    "fund_daily_target_exists": false,
+    "fund_adj_target_exists": true,
+    "previous_actual_price_date": "20220901",
+    "next_actual_price_date": "20220905",
+    "previous_factor": 1.0,
+    "orphan_factor": 1.0,
+    "next_factor": 0.3622,
+    "fund_daily_snapshot_match": true,
+    "fund_adj_snapshot_match": true,
+    "verified_orphan_adjustment": true,
+    "fund_basic": [
+      {
+        "ts_code": "512100.SH",
+        "name": "南方中证1000ETF",
+        "management": "南方基金管理股份有限公司",
+        "custodian": "招商银行股份有限公司",
+        "fund_type": "股票型",
+        "found_date": "20160929",
+        "due_date": null,
+        "list_date": "20161104",
+        "issue_date": "20160824",
+        "delist_date": null,
+        "issue_amount": 5.8789,
+        "m_fee": 0.15,
+        "c_fee": 0.05,
+        "duration_year": null,
+        "p_value": 1.0,
+        "min_amount": 0.1,
+        "exp_return": null,
+        "benchmark": "中证1000指数×100%",
+        "status": "L",
+        "invest_type": "被动指数型",
+        "type": "股票型",
+        "trustee": null,
+        "purc_startdate": "20161104",
+        "redm_startdate": "20161104",
+        "market": "E"
+      }
+    ],
+    "fund_daily": [
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220909",
+        "pre_close": 2.761,
+        "open": 2.76,
+        "high": 2.771,
+        "low": 2.742,
+        "close": 2.769,
+        "change": 0.008,
+        "pct_chg": 0.2898,
+        "vol": 7221363.76,
+        "amount": 1993022.896
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220908",
+        "pre_close": 2.783,
+        "open": 2.786,
+        "high": 2.792,
+        "low": 2.758,
+        "close": 2.761,
+        "change": -0.022,
+        "pct_chg": -0.7905,
+        "vol": 5246127.33,
+        "amount": 1453693.555
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220907",
+        "pre_close": 2.766,
+        "open": 2.759,
+        "high": 2.795,
+        "low": 2.754,
+        "close": 2.783,
+        "change": 0.017,
+        "pct_chg": 0.6146,
+        "vol": 5550310.07,
+        "amount": 1542329.678
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220906",
+        "pre_close": 2.713,
+        "open": 2.725,
+        "high": 2.767,
+        "low": 2.71,
+        "close": 2.766,
+        "change": 0.053,
+        "pct_chg": 1.9536,
+        "vol": 6743229.69,
+        "amount": 1845902.273
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220905",
+        "pre_close": 2.711,
+        "open": 2.698,
+        "high": 2.733,
+        "low": 2.689,
+        "close": 2.713,
+        "change": 0.002,
+        "pct_chg": 0.0738,
+        "vol": 6338250.69,
+        "amount": 1717475.114
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220901",
+        "pre_close": 0.988,
+        "open": 0.983,
+        "high": 0.996,
+        "low": 0.978,
+        "close": 0.982,
+        "change": -0.006,
+        "pct_chg": -0.6073,
+        "vol": 19380578.99,
+        "amount": 1913593.076
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220831",
+        "pre_close": 1.02,
+        "open": 1.015,
+        "high": 1.02,
+        "low": 0.985,
+        "close": 0.988,
+        "change": -0.032,
+        "pct_chg": -3.1373,
+        "vol": 22256540.0,
+        "amount": 2218563.992
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220830",
+        "pre_close": 1.025,
+        "open": 1.025,
+        "high": 1.027,
+        "low": 1.015,
+        "close": 1.02,
+        "change": -0.005,
+        "pct_chg": -0.4878,
+        "vol": 17050916.0,
+        "amount": 1740716.972
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220829",
+        "pre_close": 1.021,
+        "open": 1.009,
+        "high": 1.028,
+        "low": 1.003,
+        "close": 1.025,
+        "change": 0.004,
+        "pct_chg": 0.3918,
+        "vol": 13815207.0,
+        "amount": 1411143.187
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220826",
+        "pre_close": 1.027,
+        "open": 1.025,
+        "high": 1.038,
+        "low": 1.017,
+        "close": 1.021,
+        "change": -0.006,
+        "pct_chg": -0.5842,
+        "vol": 12612576.0,
+        "amount": 1297340.074
+      }
+    ],
+    "fund_adj": [
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220909",
+        "adj_factor": 0.3622
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220908",
+        "adj_factor": 0.3622
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220907",
+        "adj_factor": 0.3622
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220906",
+        "adj_factor": 0.3622
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220905",
+        "adj_factor": 0.3622
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220902",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220901",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220831",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220830",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220829",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512100.SH",
+        "trade_date": "20220826",
+        "adj_factor": 1.0
+      }
+    ],
+    "trade_calendar": [
+      {
+        "exchange": "SSE",
+        "cal_date": "20220909",
+        "is_open": 1,
+        "pretrade_date": "20220908"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220908",
+        "is_open": 1,
+        "pretrade_date": "20220907"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220907",
+        "is_open": 1,
+        "pretrade_date": "20220906"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220906",
+        "is_open": 1,
+        "pretrade_date": "20220905"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220905",
+        "is_open": 1,
+        "pretrade_date": "20220902"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220904",
+        "is_open": 0,
+        "pretrade_date": "20220902"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220903",
+        "is_open": 0,
+        "pretrade_date": "20220902"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220902",
+        "is_open": 1,
+        "pretrade_date": "20220901"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220901",
+        "is_open": 1,
+        "pretrade_date": "20220831"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220831",
+        "is_open": 1,
+        "pretrade_date": "20220830"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220830",
+        "is_open": 1,
+        "pretrade_date": "20220829"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220829",
+        "is_open": 1,
+        "pretrade_date": "20220826"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220828",
+        "is_open": 0,
+        "pretrade_date": "20220826"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220827",
+        "is_open": 0,
+        "pretrade_date": "20220826"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220826",
+        "is_open": 1,
+        "pretrade_date": "20220825"
+      }
+    ],
+    "saved_daily_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_daily\\symbol=512100.SH\\snapshot=e0e18dc9fea51c92",
+    "saved_adj_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_adj\\symbol=512100.SH\\snapshot=6507704ebbcf22bb"
+  },
+  {
+    "symbol": "512480.SH",
+    "target_date": "2021-03-26",
+    "query": {
+      "ts_code": "512480.SH",
+      "start_date": "20210319",
+      "end_date": "20210402"
+    },
+    "trade_calendar_is_open": 1,
+    "fund_daily_target_exists": false,
+    "fund_adj_target_exists": true,
+    "previous_actual_price_date": "20210325",
+    "next_actual_price_date": "20210329",
+    "previous_factor": 1.0,
+    "orphan_factor": 1.0,
+    "next_factor": 1.9638,
+    "fund_daily_snapshot_match": true,
+    "fund_adj_snapshot_match": true,
+    "verified_orphan_adjustment": true,
+    "fund_basic": [
+      {
+        "ts_code": "512480.SH",
+        "name": "国联安中证全指半导体产品与设备ETF",
+        "management": "国联安基金管理有限公司",
+        "custodian": "国泰海通证券股份有限公司",
+        "fund_type": "股票型",
+        "found_date": "20190508",
+        "due_date": null,
+        "list_date": "20190612",
+        "issue_date": "20190422",
+        "delist_date": null,
+        "issue_amount": 3.125,
+        "m_fee": 0.5,
+        "c_fee": 0.1,
+        "duration_year": null,
+        "p_value": 1.0,
+        "min_amount": 0.1,
+        "exp_return": null,
+        "benchmark": "中证全指半导体产品与设备指数收益率×100%",
+        "status": "L",
+        "invest_type": "被动指数型",
+        "type": "股票型",
+        "trustee": null,
+        "purc_startdate": "20190612",
+        "redm_startdate": "20190612",
+        "market": "E"
+      }
+    ],
+    "fund_daily": [
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210402",
+        "pre_close": 0.926,
+        "open": 0.933,
+        "high": 0.98,
+        "low": 0.933,
+        "close": 0.98,
+        "change": 0.054,
+        "pct_chg": 5.8315,
+        "vol": 7025813.8,
+        "amount": 678423.327
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210401",
+        "pre_close": 0.893,
+        "open": 0.896,
+        "high": 0.928,
+        "low": 0.895,
+        "close": 0.926,
+        "change": 0.033,
+        "pct_chg": 3.6954,
+        "vol": 4525795.81,
+        "amount": 416365.625
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210331",
+        "pre_close": 0.887,
+        "open": 0.888,
+        "high": 0.895,
+        "low": 0.877,
+        "close": 0.893,
+        "change": 0.006,
+        "pct_chg": 0.6764,
+        "vol": 1606515.71,
+        "amount": 142450.035
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210330",
+        "pre_close": 0.886,
+        "open": 0.886,
+        "high": 0.894,
+        "low": 0.881,
+        "close": 0.887,
+        "change": 0.001,
+        "pct_chg": 0.1129,
+        "vol": 1300696.36,
+        "amount": 115267.109
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210329",
+        "pre_close": 0.883,
+        "open": 0.888,
+        "high": 0.9,
+        "low": 0.884,
+        "close": 0.886,
+        "change": 0.003,
+        "pct_chg": 0.3398,
+        "vol": 2162493.44,
+        "amount": 192708.643
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210325",
+        "pre_close": 1.724,
+        "open": 1.713,
+        "high": 1.747,
+        "low": 1.71,
+        "close": 1.734,
+        "change": 0.01,
+        "pct_chg": 0.58,
+        "vol": 970506.52,
+        "amount": 168398.889
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210324",
+        "pre_close": 1.761,
+        "open": 1.752,
+        "high": 1.756,
+        "low": 1.716,
+        "close": 1.724,
+        "change": -0.037,
+        "pct_chg": -2.1011,
+        "vol": 1185628.23,
+        "amount": 205173.641
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210323",
+        "pre_close": 1.763,
+        "open": 1.77,
+        "high": 1.8,
+        "low": 1.757,
+        "close": 1.761,
+        "change": -0.002,
+        "pct_chg": -0.1134,
+        "vol": 1247118.66,
+        "amount": 221595.225
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210322",
+        "pre_close": 1.758,
+        "open": 1.753,
+        "high": 1.769,
+        "low": 1.747,
+        "close": 1.763,
+        "change": 0.005,
+        "pct_chg": 0.2844,
+        "vol": 847324.0,
+        "amount": 148919.867
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210319",
+        "pre_close": 1.761,
+        "open": 1.725,
+        "high": 1.777,
+        "low": 1.721,
+        "close": 1.758,
+        "change": -0.003,
+        "pct_chg": -0.1704,
+        "vol": 1333694.44,
+        "amount": 233748.933
+      }
+    ],
+    "fund_adj": [
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210402",
+        "adj_factor": 1.9638
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210401",
+        "adj_factor": 1.9638
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210331",
+        "adj_factor": 1.9638
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210330",
+        "adj_factor": 1.9638
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210329",
+        "adj_factor": 1.9638
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210326",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210325",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210324",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210323",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210322",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "512480.SH",
+        "trade_date": "20210319",
+        "adj_factor": 1.0
+      }
+    ],
+    "trade_calendar": [
+      {
+        "exchange": "SSE",
+        "cal_date": "20210402",
+        "is_open": 1,
+        "pretrade_date": "20210401"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210401",
+        "is_open": 1,
+        "pretrade_date": "20210331"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210331",
+        "is_open": 1,
+        "pretrade_date": "20210330"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210330",
+        "is_open": 1,
+        "pretrade_date": "20210329"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210329",
+        "is_open": 1,
+        "pretrade_date": "20210326"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210328",
+        "is_open": 0,
+        "pretrade_date": "20210326"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210327",
+        "is_open": 0,
+        "pretrade_date": "20210326"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210326",
+        "is_open": 1,
+        "pretrade_date": "20210325"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210325",
+        "is_open": 1,
+        "pretrade_date": "20210324"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210324",
+        "is_open": 1,
+        "pretrade_date": "20210323"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210323",
+        "is_open": 1,
+        "pretrade_date": "20210322"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210322",
+        "is_open": 1,
+        "pretrade_date": "20210319"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210321",
+        "is_open": 0,
+        "pretrade_date": "20210319"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210320",
+        "is_open": 0,
+        "pretrade_date": "20210319"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20210319",
+        "is_open": 1,
+        "pretrade_date": "20210318"
+      }
+    ],
+    "saved_daily_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_daily\\symbol=512480.SH\\snapshot=5f3e20e7396f1216",
+    "saved_adj_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_adj\\symbol=512480.SH\\snapshot=8a57183baf887640"
+  },
+  {
+    "symbol": "513100.SH",
+    "target_date": "2022-01-13",
+    "query": {
+      "ts_code": "513100.SH",
+      "start_date": "20220106",
+      "end_date": "20220120"
+    },
+    "trade_calendar_is_open": 1,
+    "fund_daily_target_exists": false,
+    "fund_adj_target_exists": true,
+    "previous_actual_price_date": "20220112",
+    "next_actual_price_date": "20220114",
+    "previous_factor": 1.0,
+    "orphan_factor": 1.0,
+    "next_factor": 5.0019,
+    "fund_daily_snapshot_match": true,
+    "fund_adj_snapshot_match": true,
+    "verified_orphan_adjustment": true,
+    "fund_basic": [
+      {
+        "ts_code": "513100.SH",
+        "name": "国泰纳斯达克100ETF(QDII)",
+        "management": "国泰基金管理有限公司",
+        "custodian": "中国建设银行股份有限公司",
+        "fund_type": "股票型",
+        "found_date": "20130425",
+        "due_date": null,
+        "list_date": "20130515",
+        "issue_date": "20130415",
+        "delist_date": null,
+        "issue_amount": 2.6762,
+        "m_fee": 0.6,
+        "c_fee": 0.2,
+        "duration_year": null,
+        "p_value": 1.0,
+        "min_amount": 0.1,
+        "exp_return": null,
+        "benchmark": "纳斯达克100指数×100%",
+        "status": "L",
+        "invest_type": "被动指数型",
+        "type": "股票型",
+        "trustee": null,
+        "purc_startdate": "20130515",
+        "redm_startdate": "20130515",
+        "market": "E"
+      }
+    ],
+    "fund_daily": [
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220120",
+        "pre_close": 0.986,
+        "open": 0.981,
+        "high": 0.99,
+        "low": 0.979,
+        "close": 0.989,
+        "change": 0.003,
+        "pct_chg": 0.3043,
+        "vol": 1266580.0,
+        "amount": 124668.997
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220119",
+        "pre_close": 1.008,
+        "open": 0.99,
+        "high": 0.995,
+        "low": 0.982,
+        "close": 0.986,
+        "change": -0.022,
+        "pct_chg": -2.1825,
+        "vol": 1632153.0,
+        "amount": 161228.736
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220118",
+        "pre_close": 1.014,
+        "open": 1.015,
+        "high": 1.015,
+        "low": 1.005,
+        "close": 1.008,
+        "change": -0.006,
+        "pct_chg": -0.5917,
+        "vol": 1227079.0,
+        "amount": 123867.339
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220117",
+        "pre_close": 1.015,
+        "open": 1.015,
+        "high": 1.017,
+        "low": 1.012,
+        "close": 1.014,
+        "change": -0.001,
+        "pct_chg": -0.0985,
+        "vol": 844954.0,
+        "amount": 85681.333
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220114",
+        "pre_close": 1.038,
+        "open": 1.01,
+        "high": 1.016,
+        "low": 1.007,
+        "close": 1.015,
+        "change": -0.023,
+        "pct_chg": -2.2158,
+        "vol": 1256440.69,
+        "amount": 126977.793
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220112",
+        "pre_close": 5.101,
+        "open": 5.16,
+        "high": 5.197,
+        "low": 5.16,
+        "close": 5.192,
+        "change": 0.091,
+        "pct_chg": 1.784,
+        "vol": 218919.0,
+        "amount": 113410.233
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220111",
+        "pre_close": 5.142,
+        "open": 5.127,
+        "high": 5.127,
+        "low": 5.094,
+        "close": 5.101,
+        "change": -0.041,
+        "pct_chg": -0.7974,
+        "vol": 267524.0,
+        "amount": 136706.442
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220110",
+        "pre_close": 5.188,
+        "open": 5.11,
+        "high": 5.144,
+        "low": 5.097,
+        "close": 5.142,
+        "change": -0.046,
+        "pct_chg": -0.8867,
+        "vol": 227467.87,
+        "amount": 116407.524
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220107",
+        "pre_close": 5.151,
+        "open": 5.181,
+        "high": 5.191,
+        "low": 5.165,
+        "close": 5.188,
+        "change": 0.037,
+        "pct_chg": 0.7183,
+        "vol": 172726.0,
+        "amount": 89415.607
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220106",
+        "pre_close": 5.297,
+        "open": 5.15,
+        "high": 5.179,
+        "low": 5.122,
+        "close": 5.151,
+        "change": -0.146,
+        "pct_chg": -2.7563,
+        "vol": 360627.0,
+        "amount": 185911.55
+      }
+    ],
+    "fund_adj": [
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220120",
+        "adj_factor": 5.0019
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220119",
+        "adj_factor": 5.0019
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220118",
+        "adj_factor": 5.0019
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220117",
+        "adj_factor": 5.0019
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220114",
+        "adj_factor": 5.0019
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220113",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220112",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220111",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220110",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220107",
+        "adj_factor": 1.0
+      },
+      {
+        "ts_code": "513100.SH",
+        "trade_date": "20220106",
+        "adj_factor": 1.0
+      }
+    ],
+    "trade_calendar": [
+      {
+        "exchange": "SSE",
+        "cal_date": "20220120",
+        "is_open": 1,
+        "pretrade_date": "20220119"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220119",
+        "is_open": 1,
+        "pretrade_date": "20220118"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220118",
+        "is_open": 1,
+        "pretrade_date": "20220117"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220117",
+        "is_open": 1,
+        "pretrade_date": "20220114"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220116",
+        "is_open": 0,
+        "pretrade_date": "20220114"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220115",
+        "is_open": 0,
+        "pretrade_date": "20220114"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220114",
+        "is_open": 1,
+        "pretrade_date": "20220113"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220113",
+        "is_open": 1,
+        "pretrade_date": "20220112"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220112",
+        "is_open": 1,
+        "pretrade_date": "20220111"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220111",
+        "is_open": 1,
+        "pretrade_date": "20220110"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220110",
+        "is_open": 1,
+        "pretrade_date": "20220107"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220109",
+        "is_open": 0,
+        "pretrade_date": "20220107"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220108",
+        "is_open": 0,
+        "pretrade_date": "20220107"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220107",
+        "is_open": 1,
+        "pretrade_date": "20220106"
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20220106",
+        "is_open": 1,
+        "pretrade_date": "20220105"
+      }
+    ],
+    "saved_daily_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_daily\\symbol=513100.SH\\snapshot=7cfafd61e45a58ef",
+    "saved_adj_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_adj\\symbol=513100.SH\\snapshot=035793143510571e"
+  }
+]

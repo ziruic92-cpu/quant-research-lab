@@ -1,0 +1,11 @@
+{
+  "dataset": {"name": "etf_daily_phase1b", "symbols": ["510300", "510500"], "start_date": "2024-01-01", "end_date": "2024-03-31", "frequency": "daily"},
+  "providers": {"primary": "tushare", "validator": "tdxquant", "optional_cross_checks": ["akshare_eastmoney"]},
+  "price_policy": {"execution_price": "raw_open", "signal_price": "adj_close", "adjustment_method": "qfq_fixed_anchor"},
+  "tushare": {"token_env_var": "TUSHARE_TOKEN"},
+  "validation": {"tdxquant_sample_size": 10, "absolute_tolerance": null, "relative_tolerance": null, "rounding_policy": "provider_native"},
+  "fallback_policy": {"automatic_fallback": false},
+  "offline_rebuild": {"require_no_network": true, "require_identical_hash": true},
+  "paths": {"raw_root": "data/raw", "processed_root": "data/processed/etf_daily", "run_root": "data/runs/etf_daily", "tmp_root": "data/tmp"},
+  "schema_version": "3.0"
+}

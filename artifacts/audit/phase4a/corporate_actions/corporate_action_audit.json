@@ -1,0 +1,9 @@
+{
+  "status": "PASSED",
+  "factor_changes": 23,
+  "classified_events": 23,
+  "cash_distributions": 18,
+  "share_events": 5,
+  "unresolved": [],
+  "event_book_sha256": "fba99f088c811b8277e90567d430dbb7b4fa9d80b3d93b55cb65a24b58ba138a"
+}

@@ -1,0 +1,101 @@
+{
+  "conclusion": "Phase 4A PASSED / BACKTEST TRUSTWORTHY FOR DAILY-BAR RESEARCH",
+  "credential_scan": {
+    "credential_literals_found": 0,
+    "status": "PASSED"
+  },
+  "date_scan": {
+    "date_columns_scanned": 34,
+    "maximum_strategy_output_date": "2023-12-29",
+    "violations": []
+  },
+  "engine_version": "1.1.0-audited",
+  "experiments": {
+    "development": "development-13eca0bbf74d2412",
+    "validation": "validation-58e510b2271a9cee"
+  },
+  "open_blocker_or_critical_risks": 0,
+  "performance": {
+    "development": {
+      "annual_volatility": 0.21230403815339788,
+      "benchmark_return": 0.2210572754081297,
+      "cagr": 0.0838725760489567,
+      "calmar_ratio": 0.3668763058690685,
+      "cost_drag": 0.03995000183836517,
+      "drawdown_duration_trading_days": 227,
+      "engine_version": "1.1.0-audited",
+      "fill_count": 505,
+      "information_ratio": 0.17363840073591258,
+      "maximum_drawdown": -0.22861268146024483,
+      "monthly_win_rate": 0.5106382978723404,
+      "order_count": 540,
+      "primary_zero_cost_return": 0.2220375000000001,
+      "rejected_order_count": 35,
+      "research_conclusion": "BASELINE NOT SUPPORTED",
+      "secondary_return": 0.6784878221987951,
+      "secondary_zero_cost_return": 0.6858897999999998,
+      "sharpe_ratio": 0.4861204389997801,
+      "signal_count": 4100,
+      "sortino_ratio": 0.6751342577402359,
+      "split": "development",
+      "split_end": "2021-12-31",
+      "split_start": "2018-01-01",
+      "total_return": 0.36431929816163433,
+      "tracking_error": 0.17617110284645932,
+      "turnover": 58.628337073103324
+    },
+    "validation": {
+      "annual_volatility": 0.26681142609230657,
+      "benchmark_return": -0.22482804344531981,
+      "cagr": -0.07697744788552019,
+      "calmar_ratio": -0.28119476377957536,
+      "cost_drag": 0.00997407481484125,
+      "drawdown_duration_trading_days": 332,
+      "engine_version": "1.1.0-audited",
+      "fill_count": 229,
+      "information_ratio": 0.2516776103465757,
+      "maximum_drawdown": -0.27375135600270895,
+      "monthly_win_rate": 0.4782608695652174,
+      "order_count": 254,
+      "primary_zero_cost_return": -0.22424500000000003,
+      "rejected_order_count": 25,
+      "research_conclusion": "BASELINE NOT SUPPORTED",
+      "secondary_return": -0.09010393294767094,
+      "secondary_zero_cost_return": -0.08827139099999992,
+      "sharpe_ratio": -0.17067260472154305,
+      "signal_count": 1980,
+      "sortino_ratio": -0.26798044089632933,
+      "split": "validation",
+      "split_end": "2023-12-31",
+      "split_start": "2022-01-01",
+      "total_return": -0.14232332681484117,
+      "tracking_error": 0.2927154005910983,
+      "turnover": 28.058954189877827
+    }
+  },
+  "phase3a_content_hash": "38cc7be1392c33c1eb551e83c705ebf663f91da5464149e81fba192b9a36d45e",
+  "phase3a_dataset_id": "38cc7be1392c33c1",
+  "repeat_run_hashes": {
+    "development": {
+      "after": "eb44f9636bb18d669965c3805270134505e4b814e1df336266d568c16d21f6d6",
+      "before": "eb44f9636bb18d669965c3805270134505e4b814e1df336266d568c16d21f6d6",
+      "match": true
+    },
+    "validation": {
+      "after": "62392f46f2618c8c62cd5489f7ea2506babe4bd5699f953725559482e2a64a8b",
+      "before": "62392f46f2618c8c62cd5489f7ea2506babe4bd5699f953725559482e2a64a8b",
+      "match": true
+    }
+  },
+  "research_conclusion": "BASELINE NOT SUPPORTED",
+  "status": "PASSED",
+  "temporary_scan": {
+    "status": "PASSED",
+    "temporary_files_found": 0
+  },
+  "verification": {
+    "compileall_status": "PASSED",
+    "unittest_count": 141,
+    "unittest_status": "PASSED"
+  }
+}

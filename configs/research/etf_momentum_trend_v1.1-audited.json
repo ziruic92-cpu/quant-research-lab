@@ -1,0 +1,56 @@
+{
+  "strategy_name": "etf_momentum_trend_v1.1-audited",
+  "strategy_version": "1.1.0-audited",
+  "engine_version": "1.1.0-audited",
+  "phase3a_dataset_id": "38cc7be1392c33c1",
+  "phase3a_content_hash": "38cc7be1392c33c1eb551e83c705ebf663f91da5464149e81fba192b9a36d45e",
+  "corporate_action_event_book": "artifacts/audit/phase4a/corporate_actions/event_book.json",
+  "momentum_lookback": 60,
+  "momentum_skip": 5,
+  "trend_lookback": 120,
+  "liquidity_lookback": 20,
+  "minimum_average_amount_cny": 20000000.0,
+  "rebalance_frequency": "weekly",
+  "top_n": 3,
+  "weighting": "equal_weight_fixed_slot",
+  "long_only": true,
+  "allow_leverage": false,
+  "allow_short": false,
+  "execution_rule": "t_plus_1_raw_open",
+  "mark_to_market": "raw_close",
+  "apply_corporate_actions": true,
+  "account": {
+    "initial_cash": 1000000.0,
+    "commission_rate": 0.0003,
+    "minimum_commission_per_order": 0.0,
+    "slippage_bps": 5.0,
+    "exchange_fee_rate": 0.0,
+    "transfer_fee_rate": 0.0,
+    "stamp_duty_rate_buy": 0.0,
+    "stamp_duty_rate_sell": 0.0,
+    "other_fee_rate": 0.0,
+    "lot_size": 100,
+    "max_volume_participation": 0.1,
+    "partial_fill_policy": "partial_cancel",
+    "liquidity_lookback": 20,
+    "periods_per_year": 252,
+    "assumption_status": "RESEARCH_ASSUMPTION"
+  },
+  "stress_account": {
+    "commission_rate": 0.0003,
+    "minimum_commission_per_order": 5.0,
+    "slippage_bps": 10.0,
+    "liquidity_penalty_bps": 20.0
+  },
+  "benchmarks": {
+    "primary": "510300",
+    "primary_initial_target_weight": 0.99,
+    "primary_cash_buffer_reason": "Avoid future-open sizing while preserving a cost-aware buy-and-hold fill",
+    "secondary": "dynamic_available_equal_weight"
+  },
+  "splits": {
+    "development": ["2018-01-01", "2021-12-31"],
+    "validation": ["2022-01-01", "2023-12-31"],
+    "holdout": ["2024-01-01", "2026-07-10"]
+  }
+}

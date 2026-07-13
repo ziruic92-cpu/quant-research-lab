@@ -1,0 +1,278 @@
+{
+  "symbol": "159915.SZ",
+  "target_date": "2021-02-08",
+  "query": {
+    "ts_code": "159915.SZ",
+    "start_date": "20210201",
+    "end_date": "20210215"
+  },
+  "trade_calendar_is_open": 1,
+  "fund_daily_target_exists": false,
+  "fund_adj_target_exists": true,
+  "previous_actual_price_date": "20210205",
+  "next_actual_price_date": "20210209",
+  "previous_factor": 1.0,
+  "orphan_factor": 1.0,
+  "next_factor": 1.0,
+  "fund_daily_snapshot_match": true,
+  "fund_adj_snapshot_match": true,
+  "verified_orphan_adjustment": true,
+  "fund_basic": [
+    {
+      "ts_code": "159915.SZ",
+      "name": "易方达创业板ETF",
+      "management": "易方达基金管理有限公司",
+      "custodian": "中国工商银行股份有限公司",
+      "fund_type": "股票型",
+      "found_date": "20110920",
+      "due_date": null,
+      "list_date": "20111209",
+      "issue_date": "20110815",
+      "delist_date": null,
+      "issue_amount": 5.6168,
+      "m_fee": 0.15,
+      "c_fee": 0.05,
+      "duration_year": null,
+      "p_value": 1.0,
+      "min_amount": 0.1,
+      "exp_return": null,
+      "benchmark": "创业板指数P×100%",
+      "status": "L",
+      "invest_type": "被动指数型",
+      "type": "股票型",
+      "trustee": null,
+      "purc_startdate": "20111209",
+      "redm_startdate": "20111209",
+      "market": "E"
+    }
+  ],
+  "fund_daily": [
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210210",
+      "pre_close": 3.222,
+      "open": 3.23,
+      "high": 3.309,
+      "low": 3.195,
+      "close": 3.293,
+      "change": 0.071,
+      "pct_chg": 2.2036,
+      "vol": 2423153.53,
+      "amount": 791269.875
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210209",
+      "pre_close": 3.084,
+      "open": 3.171,
+      "high": 3.223,
+      "low": 3.163,
+      "close": 3.222,
+      "change": 0.138,
+      "pct_chg": 4.4747,
+      "vol": 2343911.94,
+      "amount": 749138.282
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210205",
+      "pre_close": 3.098,
+      "open": 3.102,
+      "high": 3.144,
+      "low": 3.08,
+      "close": 3.084,
+      "change": -0.014,
+      "pct_chg": -0.4519,
+      "vol": 1967701.64,
+      "amount": 612708.347
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210204",
+      "pre_close": 3.106,
+      "open": 3.09,
+      "high": 3.134,
+      "low": 3.048,
+      "close": 3.098,
+      "change": -0.008,
+      "pct_chg": -0.2576,
+      "vol": 2097696.85,
+      "amount": 648337.306
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210203",
+      "pre_close": 3.118,
+      "open": 3.128,
+      "high": 3.16,
+      "low": 3.105,
+      "close": 3.106,
+      "change": -0.012,
+      "pct_chg": -0.3849,
+      "vol": 2202237.47,
+      "amount": 690037.294
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210202",
+      "pre_close": 3.056,
+      "open": 3.062,
+      "high": 3.12,
+      "low": 3.023,
+      "close": 3.118,
+      "change": 0.062,
+      "pct_chg": 2.0288,
+      "vol": 2701434.32,
+      "amount": 833896.286
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210201",
+      "pre_close": 3.029,
+      "open": 3.024,
+      "high": 3.08,
+      "low": 3.001,
+      "close": 3.056,
+      "change": 0.027,
+      "pct_chg": 0.8914,
+      "vol": 2008111.05,
+      "amount": 613122.878
+    }
+  ],
+  "fund_adj": [
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210210",
+      "adj_factor": 1.0
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210209",
+      "adj_factor": 1.0
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210208",
+      "adj_factor": 1.0
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210205",
+      "adj_factor": 1.0
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210204",
+      "adj_factor": 1.0
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210203",
+      "adj_factor": 1.0
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210202",
+      "adj_factor": 1.0
+    },
+    {
+      "ts_code": "159915.SZ",
+      "trade_date": "20210201",
+      "adj_factor": 1.0
+    }
+  ],
+  "trade_calendar": [
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210215",
+      "is_open": 0,
+      "pretrade_date": "20210210"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210214",
+      "is_open": 0,
+      "pretrade_date": "20210210"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210213",
+      "is_open": 0,
+      "pretrade_date": "20210210"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210212",
+      "is_open": 0,
+      "pretrade_date": "20210210"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210211",
+      "is_open": 0,
+      "pretrade_date": "20210210"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210210",
+      "is_open": 1,
+      "pretrade_date": "20210209"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210209",
+      "is_open": 1,
+      "pretrade_date": "20210208"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210208",
+      "is_open": 1,
+      "pretrade_date": "20210205"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210207",
+      "is_open": 0,
+      "pretrade_date": "20210205"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210206",
+      "is_open": 0,
+      "pretrade_date": "20210205"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210205",
+      "is_open": 1,
+      "pretrade_date": "20210204"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210204",
+      "is_open": 1,
+      "pretrade_date": "20210203"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210203",
+      "is_open": 1,
+      "pretrade_date": "20210202"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210202",
+      "is_open": 1,
+      "pretrade_date": "20210201"
+    },
+    {
+      "exchange": "SZSE",
+      "cal_date": "20210201",
+      "is_open": 1,
+      "pretrade_date": "20210129"
+    }
+  ],
+  "saved_daily_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_daily\\symbol=159915.SZ\\snapshot=1bfc966116ddcac2",
+  "saved_adj_snapshot_path": "D:\\code\\quant-research-lab\\data\\research\\etf_rotation_v1\\raw\\tushare\\fund_adj\\symbol=159915.SZ\\snapshot=1873de639cd272b2"
+}

@@ -1,0 +1,20 @@
+{
+  "data": {
+    "source": "synthetic",
+    "periods": 180,
+    "seed": 42
+  },
+  "factor": {
+    "name": "mom_20d",
+    "lookback": 20,
+    "skip": 1
+  },
+  "label": {
+    "name": "fwd_ret_5d",
+    "horizon": 5
+  },
+  "backtest": {
+    "top_quantile": 0.4,
+    "transaction_cost_bps": 10
+  }
+}

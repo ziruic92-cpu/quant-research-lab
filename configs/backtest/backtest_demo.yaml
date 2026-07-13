@@ -1,0 +1,8 @@
+{
+  "initial_cash": 1000000.0,
+  "commission_rate": 0.0003,
+  "slippage_bps": 5.0,
+  "benchmark": "510300",
+  "execution_rule": "t_plus_1_raw_open",
+  "periods_per_year": 252
+}
