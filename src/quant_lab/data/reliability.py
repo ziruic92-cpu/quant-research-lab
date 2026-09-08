@@ -23,6 +23,28 @@ def sha256_file(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def verify_manifest_files(directory: str | Path, manifest: dict) -> None:
+    """Verify bytes, not just declared dataset identities, before consumption."""
+    root = Path(directory).resolve()
+    if not (root / "_SUCCESS").is_file() or (root / "FAILED").exists():
+        raise ValueError("invalid publication markers")
+    records = manifest.get("files", [])
+    if not records:
+        raise ValueError("manifest has no file checksums")
+    for record in records:
+        path = (root / record["path"]).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            raise ValueError("manifest file missing or outside dataset")
+        if sha256_file(path) != record["sha256"]:
+            raise ValueError(f"manifest checksum mismatch: {record['path']}")
+
+
+def source_tree_hash(root: str | Path) -> str:
+    root = Path(root)
+    paths = sorted((root / "src" / "quant_lab").rglob("*.py"))
+    return sha256_bytes(canonical_json({p.relative_to(root).as_posix(): sha256_file(p) for p in paths}))
+
+
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode("utf-8")
 

@@ -30,7 +30,7 @@ class CostSchedule:
             self.other_fee_rate, self.slippage_bps_buy, self.slippage_bps_sell,
             self.liquidity_penalty_bps,
         ]
-        if any(value < 0 for value in values):
+        if any(not math.isfinite(value) or value < 0 for value in values):
             raise ValueError("cost schedule values must be non-negative")
 
 
@@ -52,7 +52,7 @@ class CostModel:
         self.slippage_bps = slippage_bps
 
     def execution_price(self, reference_price: float, side: OrderSide, participation_rate: float = 0.0) -> float:
-        if reference_price <= 0:
+        if not math.isfinite(reference_price) or reference_price <= 0:
             raise ValueError("reference price must be positive")
         direction = 1.0 if side is OrderSide.BUY else -1.0
         base = self.schedule.slippage_bps_buy if side is OrderSide.BUY else self.schedule.slippage_bps_sell
@@ -60,7 +60,10 @@ class CostModel:
         if self.schedule.liquidity_penalty_bps and self.schedule.max_volume_participation:
             scaled = max(participation_rate, 0.0) / self.schedule.max_volume_participation
             penalty = self.schedule.liquidity_penalty_bps * math.sqrt(max(scaled, 0.0))
-        return reference_price * (1.0 + direction * (base + penalty) / 10_000)
+        price = reference_price * (1.0 + direction * (base + penalty) / 10_000)
+        if not math.isfinite(price) or price <= 0:
+            raise ValueError("cost model produced invalid execution price")
+        return price
 
     def commission(self, fill_price: float, quantity: int) -> float:
         return max(fill_price * quantity * self.schedule.commission_rate, self.schedule.minimum_commission_per_order)

@@ -40,10 +40,18 @@ def scan_source(source: str, filename: str = "<memory>") -> list[dict[str, objec
                     findings.append({"file": filename, "line": node.lineno, "rule": "FORBIDDEN_FUTURE_NAME", "value": name})
         if isinstance(node, ast.Call):
             method = _attribute_name(node.func)
-            if method == "shift" and node.args and _negative_number(node.args[0]):
+            shift_args = list(node.args[:1]) + [k.value for k in node.keywords if k.arg == "periods"]
+            if method == "shift" and any(_negative_number(value) for value in shift_args):
                 findings.append({"file": filename, "line": node.lineno, "rule": "NEGATIVE_SHIFT", "value": "shift"})
             if method in {"bfill", "backfill"}:
                 findings.append({"file": filename, "line": node.lineno, "rule": "BACKWARD_FILL", "value": method})
+            keywords = {k.arg: k.value.value for k in node.keywords if isinstance(k.value, ast.Constant)}
+            if method == "fillna" and keywords.get("method") in {"bfill", "backfill"}:
+                findings.append({"file": filename, "line": node.lineno, "rule": "BACKWARD_FILL", "value": "fillna"})
+            if method == "rolling" and keywords.get("center") is True:
+                findings.append({"file": filename, "line": node.lineno, "rule": "CENTERED_WINDOW", "value": "rolling"})
+            if method == "merge_asof" and keywords.get("direction") in {"forward", "nearest"}:
+                findings.append({"file": filename, "line": node.lineno, "rule": "FUTURE_ASOF", "value": "merge_asof"})
     unique = {(str(item["file"]), int(item["line"]), str(item["rule"]), str(item["value"])): item for item in findings}
     return [unique[key] for key in sorted(unique)]
 
@@ -56,6 +64,7 @@ def scan_strategy_paths(project_root: str | Path) -> dict[str, object]:
         Path("src/quant_lab/research/features.py"),
         Path("src/quant_lab/research/eligibility.py"),
         Path("src/quant_lab/research/rebalance.py"),
+        Path("src/quant_lab/research/simple_strategies.py"),
         Path("src/quant_lab/strategies/etf_momentum_trend.py"),
     ]
     findings: list[dict[str, object]] = []

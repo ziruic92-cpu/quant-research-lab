@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -33,7 +34,7 @@ class AccountBacktestConfig:
     engine_version: str = "1.0.0-legacy-compatible"
 
     def __post_init__(self) -> None:
-        if self.initial_cash <= 0:
+        if not math.isfinite(self.initial_cash) or self.initial_cash <= 0:
             raise ValueError("initial_cash must be positive")
         if self.commission_rate < 0 or self.slippage_bps < 0:
             raise ValueError("cost parameters must be non-negative")

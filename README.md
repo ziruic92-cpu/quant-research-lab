@@ -6,9 +6,15 @@
 Python：`3.10-3.13`，发布验证环境为 `3.12`
 最终工程结论：`Phase 4A PASSED / BACKTEST TRUSTWORTHY FOR DAILY-BAR RESEARCH`
 当前策略结论：`BASELINE NOT SUPPORTED`
-Holdout：`LOCKED`，没有用于调参或生成策略结果
+历史冻结研究 Holdout：`LOCKED`；2026-09-06 起用户授权的独立每日跟踪会查看 2024 年以后数据，该区间不再是未查看样本。
+
+每日自动更新与固定参数回测已使用独立入口，见 [每日运行说明](docs/DAILY_OPERATIONS.md)。
+Windows 任务 `QuantResearchLab-DailyTracking` 每天北京时间 20:30 执行；最新成功结果位置见 `outputs/daily_tracking/latest.json`。
 
 > 工程审计通过只说明这套日频回测可以用于研究，不代表 ETF 动量策略具有可交易的超额收益。
+
+> 当前工作树包含尚未正式发布的 `1.1.1-audited` 公司行为时点修复和 2018-2023
+> 内部时间稳健性补全。历史 release `v1.1.0-audited` 保持只读；新版本尚未重新打 tag。
 
 ## 项目做了什么
 
@@ -60,6 +66,14 @@ flowchart LR
 | Validation 2022-2023 | -14.23% | -22.48% | -9.01% | -0.171 | -27.38% |
 
 这些数字用于证明研究结论可追溯。Validation 表现、成本敏感性和基准比较不支持把当前 baseline 表述为有效策略，因此结论保持 `BASELINE NOT SUPPORTED`。
+
+## 未发布的内部稳健性补全
+
+在不打开 Holdout 的前提下，项目已经补充连续 2018-2023 路径、12/24/36 月滚动、
+每月新起点 1/2/3 年、扩展窗口、市场捕获率、现金基准、leave-one-out universe 和
+次日 VWAP 对照。当前仅把 `low_volatility_rotation` 视为候选，不宣称最终有效。
+
+详见 [内部时间稳健性结果](docs/research/INTERNAL_TIME_ROBUSTNESS_RESULTS.md)。
 
 ## Quick Start
 

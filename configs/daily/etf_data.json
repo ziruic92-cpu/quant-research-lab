@@ -1,0 +1,11 @@
+{
+  "store_root": "data/daily/etf_incremental_v1",
+  "start_date": "2023-01-01",
+  "symbols": {"510300": "2012-05-28"},
+  "publication_hour_shanghai": 20,
+  "overlap_sessions": 5,
+  "minimum_interval_seconds": 1.0,
+  "max_attempts": 3,
+  "timeout_seconds": 30,
+  "purpose": "Data-only pilot. Holdout remains locked. Expand universe in a new store after metadata review."
+}

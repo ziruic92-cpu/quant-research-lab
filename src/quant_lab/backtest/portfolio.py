@@ -38,6 +38,7 @@ class Portfolio:
     def apply_fill(self, fill: Fill) -> None:
         current = self.positions.get(fill.symbol, Position(fill.symbol))
         new_position = Position(current.symbol, current.shares, current.avg_cost, current.market_value)
+        realized_change = 0.0
         if fill.side is OrderSide.BUY:
             cash_change = -(fill.notional + fill.total_fees)
             if self.cash + cash_change < -1e-9:
@@ -50,13 +51,14 @@ class Portfolio:
                 raise ValueError("sell quantity exceeds position")
             cost_basis = new_position.avg_cost * fill.quantity
             cash_change = fill.notional - fill.total_fees
-            self.realized_pnl += cash_change - cost_basis
+            realized_change = cash_change - cost_basis
             new_position.sell(fill.quantity)
         new_cash = self.cash + cash_change
         if new_cash < -1e-9 or new_position.shares < 0:
             raise ValueError("atomic fill would create an invalid account state")
         self.cash_account.balance = max(new_cash, 0.0)
         self.positions[fill.symbol] = new_position
+        self.realized_pnl += realized_change
 
     @property
     def receivable_total(self) -> float:

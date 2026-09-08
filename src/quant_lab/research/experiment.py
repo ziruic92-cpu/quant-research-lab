@@ -32,9 +32,13 @@ class ExperimentResult:
 
 
 def load_frozen_dataset(project_root: Path, split_end: str) -> tuple[pd.DataFrame, dict]:
+    from quant_lab.data.reliability import verify_manifest_files
+    if pd.Timestamp(split_end) >= pd.Timestamp("2024-01-01"):
+        raise ValueError("ordinary research cannot enter locked holdout")
     dataset = project_root / DATASET
     freeze = json.loads((project_root / FREEZE_RECORD).read_text(encoding="utf-8"))
     manifest = json.loads((dataset / "manifest.json").read_text(encoding="utf-8"))
+    verify_manifest_files(dataset, manifest)
     if freeze["status"] != "PASSED" or freeze["dataset_id"] != manifest["dataset_id"]:
         raise RuntimeError("Phase 3A freeze record does not match dataset")
     if freeze["content_hash"] != manifest["content_hash"]:

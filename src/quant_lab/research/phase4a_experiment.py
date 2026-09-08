@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import pandas as pd
+from quant_lab.data.reliability import source_tree_hash, verify_manifest_files
 
 from quant_lab.audit.account_gates import audit_account_outputs
 from quant_lab.audit.metrics import audited_metrics
@@ -68,6 +69,7 @@ def run_phase4a_experiment(
     events = load_event_book(event_book_path)
     resolved = {**config, "active_split": split_name, "split_start": split_start, "split_end": split_end}
     experiment_hash = sha256_bytes(canonical_json({
+        "source_tree_hash": source_tree_hash(root),
         "config": resolved, "dataset": manifest["content_hash"], "event_book": event_book_hash,
         "engine_source": sha256_file(root / "src/quant_lab/backtest/engine.py"),
         "runner_source": sha256_file(root / "src/quant_lab/research/phase4a_experiment.py"),
@@ -83,6 +85,7 @@ def run_phase4a_experiment(
     }
     write_json(output_base / "holdout_lock.json", holdout_lock)
     if (target / "_SUCCESS").is_file():
+        verify_manifest_files(target, json.loads((target / 'experiment_manifest.json').read_text(encoding='utf-8')))
         return Phase4AExperimentResult(
             experiment_id, target,
             json.loads((target / "performance.json").read_text(encoding="utf-8")),
@@ -132,7 +135,8 @@ def run_phase4a_experiment(
         secondary_zero = AccountBacktestEngine(zero_cost_config).run(account_panel, secondary_signals, events)
 
         reference = replay_reference_ledger(
-            account_config.initial_cash, account.trades, account.event_log, account_panel
+            account_config.initial_cash, account.trades, account.event_log, account_panel,
+            event_book=[event.to_dict() for event in events],
         )
         reconciliation = reconcile_ledgers(account, reference)
         if reconciliation["status"] != "PASSED":
@@ -218,6 +222,8 @@ def run_phase4a_experiment(
 
 
 def _verify_frozen_identity(config, freeze, manifest, dataset: Path) -> None:
+    from quant_lab.data.reliability import verify_manifest_files
+    verify_manifest_files(dataset, manifest)
     if freeze["status"] != "PASSED" or not (dataset / "_SUCCESS").is_file():
         raise RuntimeError("Phase 3A dataset is not frozen PASSED")
     expected = (config["phase3a_dataset_id"], config["phase3a_content_hash"])

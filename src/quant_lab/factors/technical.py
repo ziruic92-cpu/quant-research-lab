@@ -18,7 +18,7 @@ def add_simple_returns(panel: pd.DataFrame, price_col: str = "adj_close") -> pd.
 
     _require_columns(panel, ["date", "symbol", price_col])
     out = panel.sort_values(["symbol", "date"]).copy()
-    out["ret_1d"] = out.groupby("symbol", sort=False)[price_col].pct_change()
+    out["ret_1d"] = out.groupby("symbol", sort=False)[price_col].pct_change(fill_method=None)
     return out
 
 

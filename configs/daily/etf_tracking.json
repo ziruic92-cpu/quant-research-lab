@@ -1,0 +1,21 @@
+{
+  "store_root": "data/daily/etf_tracking_v1",
+  "start_date": "2018-01-01",
+  "seed_dataset": "data/research/etf_rotation_v1/processed/request=7389ca5cff9e5b64/dataset=38cc7be1392c33c1",
+  "symbols": {
+    "510300": "2012-05-28", "510500": "2013-03-15", "159915": "2011-12-09",
+    "512100": "2016-11-04", "512880": "2016-08-08", "512660": "2016-08-08",
+    "512480": "2019-06-12", "518880": "2013-07-29", "511010": "2013-03-25", "513100": "2013-05-15"
+  },
+  "publication_hour_shanghai": 20,
+  "overlap_sessions": 5,
+  "minimum_interval_seconds": 1.0,
+  "max_attempts": 3,
+  "timeout_seconds": 30,
+  "tracking": {
+    "authorization": "FIXED_PARAMETERS_LATEST_DATA",
+    "authorized_date": "2026-09-06",
+    "strategy_config": "configs/research/etf_momentum_trend_v1.1-audited.json",
+    "strategy_config_sha256": "3626efcca462754eed7f1063cd801a0f5cd3a01f08d9fb9d53c5216345601380"
+  }
+}

@@ -47,7 +47,7 @@ def adjusted_close_reinvestment_audit(
                 CorporateActionType.SHARE_SPLIT,
                 CorporateActionType.SHARE_MERGE,
                 CorporateActionType.UNIT_CONVERSION,
-            } and event.effective_date and event.effective_date <= current:
+            } and event.factor_observation_date and event.factor_observation_date <= current:
                 shares *= _d(event.share_ratio)
                 applied.add(event.event_id)
             elif (

@@ -8,6 +8,7 @@ from typing import Any
 from uuid import uuid4
 
 import pandas as pd
+import numpy as np
 
 from quant_lab.data.providers import MarketDataRequest
 from quant_lab.data.providers.tushare_etf import TushareETFProvider
@@ -63,10 +64,13 @@ class ResearchDataPipeline:
         run_dir = self.run_root / f"run={run_id}"
         run_dir.mkdir(parents=True, exist_ok=False)
         report_path = run_dir / "quality_report.json"
-        if latest.exists() and not refresh and not force_rebuild and not offline:
-            dataset_id = json.loads(latest.read_text(encoding="utf-8"))["dataset_id"]
-            return self._load(latest.parent / f"dataset={dataset_id}", report_path, "PROCESSED_CACHE")
         try:
+            if latest.exists() and not refresh and not force_rebuild and not offline:
+                dataset_id = json.loads(latest.read_text(encoding="utf-8"))["dataset_id"]
+                cached = self._load(latest.parent / f"dataset={dataset_id}", report_path, "PROCESSED_CACHE")
+                write_json(report_path, {"status": "PASS", "data_gate": "PASSED", "cache_type": "PROCESSED_CACHE",
+                    "dataset_id": cached.dataset_id, "content_hash": cached.content_hash, "network_attempts": 0})
+                return cached
             snapshots, request_status = self._sources(request, refresh, offline)
             panels, anchors, alignment_audits = [], {}, {}
             for symbol in request.symbols:
@@ -215,7 +219,9 @@ class ResearchDataPipeline:
         return snapshots, statuses
 
     def _load(self, directory: Path, report_path: Path, cache_type: str) -> ResearchDataset:
+        from quant_lab.data.reliability import verify_manifest_files
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        verify_manifest_files(directory, manifest)
         for record in manifest["files"]:
             if sha256_file(directory / record["path"]) != record["sha256"]:
                 raise ValueError(f"research processed hash mismatch: {record['path']}")
@@ -247,6 +253,9 @@ def research_quality(
     if null_cells:
         errors.append("null values")
     price_columns = [f"{prefix}_{field}" for prefix in ("raw", "adj") for field in ("open", "high", "low", "close")]
+    numeric_columns = price_columns + ["adj_factor", "normalized_adj_factor", "volume", "amount"]
+    if not np.isfinite(panel[numeric_columns].apply(pd.to_numeric).to_numpy()).all():
+        errors.append("non-finite numeric values")
     for column in price_columns + ["adj_factor", "normalized_adj_factor"]:
         if (pd.to_numeric(panel[column]) <= 0).any():
             errors.append(f"non-positive {column}")
@@ -265,6 +274,10 @@ def research_quality(
     if not open_dates:
         errors.append("empty trading calendar")
     latest_expected = open_dates[-1] if open_dates else None
+    if not set(pd.to_datetime(panel["date"])).issubset(set(open_dates)):
+        errors.append("price dates outside open trading calendar")
+    if not pd.to_datetime(panel["date"]).between(config.start_date, config.end_date).all():
+        errors.append("price dates outside requested range")
     symbols: dict[str, Any] = {}
     universe_rows = []
     member_map = {member.symbol: member for member in config.members}

@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Backtest correctness
+
+- 修复份额拆分/合并的账户应用日：保留公告 `effective_date` 作为来源证据，
+  在已核验的 `factor_observation_date` 开盘前调整份额和未完成订单，避免
+  “新份额乘以旧 raw price”造成虚假 NAV 跳变。
+- 增加生效日早于价格反映日的 golden case，并要求份额事件必须提供不早于
+  `effective_date` 的 `factor_observation_date`。
+
+### Research validation
+
+- 增加 2018-2023 连续账户路径、12/24/36 月滚动窗口、每月新起点 1/2/3 年、
+  2020-2023 扩展窗口、相对基准、市场捕获率、现金基准、leave-one-out universe
+  和次日 VWAP 执行敏感性；Holdout 继续锁定。
+
 ## v1.1.0-audited - 2026-07-13
 
 首个正式冻结版本。

@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 
 import pandas as pd
+import numpy as np
 
 
 def account_performance_metrics(
@@ -14,8 +15,10 @@ def account_performance_metrics(
 
     if history.empty:
         raise ValueError("portfolio history must be non-empty")
-    returns = pd.to_numeric(history["daily_return"], errors="raise").fillna(0.0)
+    returns = pd.to_numeric(history["daily_return"], errors="raise")
     nav = pd.to_numeric(history["nav"], errors="raise")
+    if not np.isfinite(returns).all() or not np.isfinite(nav).all() or (nav <= 0).any():
+        raise ValueError('account metrics require finite returns and positive finite NAV')
     total_return = float(nav.iloc[-1] - 1.0)
     annual_return = float((1.0 + total_return) ** (periods_per_year / max(len(returns) - 1, 1)) - 1.0)
     volatility = float(returns.std(ddof=1) * math.sqrt(periods_per_year)) if len(returns) > 1 else 0.0

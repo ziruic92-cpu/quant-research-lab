@@ -33,11 +33,16 @@ class TushareETFProvider(MarketDataProvider):
 
     def __init__(self, client: Any | None = None, *, token_env_var: str = "TUSHARE_TOKEN", max_attempts: int = 3,
                  sleeper: Callable[[float], None] = time.sleep,
-                 limit_warning_thresholds: dict[str, int] | None = None) -> None:
+                 limit_warning_thresholds: dict[str, int] | None = None,
+                 minimum_interval_seconds: float = 0.0, timeout_seconds: int = 30) -> None:
+        if max_attempts < 1 or minimum_interval_seconds < 0 or timeout_seconds <= 0:
+            raise ValueError("invalid retry, pacing or timeout configuration")
         self._client = client
         self.token_env_var = token_env_var
         self.max_attempts = max_attempts
         self._sleeper = sleeper
+        self.minimum_interval_seconds = minimum_interval_seconds
+        self.timeout_seconds = timeout_seconds
         self.limit_warning_thresholds = limit_warning_thresholds or {"fund_daily": 6000, "fund_adj": 2000}
 
     @property
@@ -47,7 +52,7 @@ class TushareETFProvider(MarketDataProvider):
             if not token:
                 raise MissingCredentialError("Tushare credential is missing; set TUSHARE_TOKEN in the environment")
             import tushare as ts
-            self._client = ts.pro_api(token)
+            self._client = ts.pro_api(token, timeout=self.timeout_seconds)
         return self._client
 
     @property
@@ -134,6 +139,8 @@ class TushareETFProvider(MarketDataProvider):
     def _call(self, interface: str, kwargs: dict[str, Any], *, allow_empty: bool = False) -> tuple[pd.DataFrame, int]:
         for attempt in range(1, self.max_attempts + 1):
             try:
+                if self.minimum_interval_seconds:
+                    self._sleeper(self.minimum_interval_seconds)
                 frame = getattr(self.client, interface)(**kwargs)
                 if frame is None or (frame.empty and not allow_empty):
                     raise MarketDataError(f"Tushare {interface} returned no data")
@@ -154,7 +161,13 @@ class TushareETFProvider(MarketDataProvider):
         missing = sorted(required.difference(frame.columns))
         if missing:
             raise MarketDataError(f"Tushare {interface} missing columns: {missing}")
+        identity_col = "exchange" if interface == "trade_cal" else "ts_code"
+        if frame.empty or not frame[identity_col].eq(provider_symbol).all():
+            raise MarketDataError(f"Tushare {interface} has empty or unexpected source identity")
         date_col = "cal_date" if interface == "trade_cal" else "trade_date"
+        parsed = pd.to_datetime(frame[date_col].astype(str), format="%Y%m%d", errors="coerce")
+        if parsed.isna().any():
+            raise MarketDataError(f"Tushare {interface} contains invalid dates")
         if frame[date_col].astype(str).duplicated().any():
             raise MarketDataError(f"Tushare {interface} contains duplicate dates for {provider_symbol}")
 

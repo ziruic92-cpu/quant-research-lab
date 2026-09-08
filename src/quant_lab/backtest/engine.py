@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import date
 
 import pandas as pd
+import numpy as np
 
 from quant_lab.backtest.broker import Broker
 from quant_lab.backtest.config import AccountBacktestConfig
@@ -57,6 +58,7 @@ class AccountBacktestEngine:
         signals: list[Signal],
         corporate_actions: list[CorporateActionEvent] | None = None,
     ) -> AccountBacktestResult:
+        self._order_counter = 0
         market = self._validate_panel(panel)
         events = list(corporate_actions or [])
         if self.config.apply_corporate_actions:
@@ -75,7 +77,11 @@ class AccountBacktestEngine:
         events_by_record = self._events_by_date(events, "record_date")
         events_by_ex = self._events_by_date(events, "ex_date")
         events_by_pay = self._events_by_date(events, "pay_date")
-        events_by_effective = self._events_by_date(events, "effective_date")
+        # Apply share changes when raw prices first reflect the event. The
+        # source effective date can precede that tradable observation date.
+        share_events_by_accounting_date = self._events_by_date(
+            events, "factor_observation_date"
+        )
 
         portfolio = Portfolio(self.config.initial_cash)
         broker = Broker(self.cost_model)
@@ -104,7 +110,7 @@ class AccountBacktestEngine:
             day = market.loc[market["date"] == current_ts].set_index("symbol")
             current_orders = pending.pop(current_ts, [])
 
-            for event in events_by_effective.get(current_date, []):
+            for event in share_events_by_accounting_date.get(current_date, []):
                 self._apply_share_event(
                     event, portfolio, current_orders, pending, event_log, applied_event_steps, current_date
                 )
@@ -229,6 +235,8 @@ class AccountBacktestEngine:
             "step": "EFFECTIVE", "event_type": event.event_type.value,
             "old_shares": old_shares, "new_shares": new_shares,
             "cash_amount": 0.0, "adjusted_pending_orders": adjusted_orders,
+            "source_effective_date": event.effective_date,
+            "factor_observation_date": event.factor_observation_date,
             "source": event.source, "source_hash": event.source_hash,
         })
 
@@ -403,20 +411,24 @@ class AccountBacktestEngine:
             raise ValueError(f"panel missing account-backtest columns: {sorted(missing)}")
         out = panel.copy()
         out["date"] = pd.to_datetime(out["date"])
+        if out["date"].isna().any() or out["symbol"].isna().any():
+            raise ValueError("date and symbol must be non-null")
         out["symbol"] = out["symbol"].astype(str)
+        if out["symbol"].str.strip().eq("").any():
+            raise ValueError("symbol must be non-empty")
         if out.duplicated(["date", "symbol"]).any():
             raise ValueError("duplicate date-symbol rows in account-backtest panel")
         out["raw_open"] = pd.to_numeric(out["raw_open"], errors="coerce")
         out["raw_close"] = pd.to_numeric(out["raw_close"], errors="coerce")
-        if out["raw_close"].isna().any() or (out["raw_close"] <= 0).any():
+        if not np.isfinite(out["raw_close"]).all() or (out["raw_close"] <= 0).any():
             raise ValueError("raw_close must be positive and non-null")
-        if (out["raw_open"].dropna() <= 0).any():
+        if not np.isfinite(out["raw_open"].dropna()).all() or (out["raw_open"].dropna() <= 0).any():
             raise ValueError("available raw_open values must be positive")
         if self.config.apply_corporate_actions:
             if "adj_factor" not in out.columns:
                 raise ValueError("adj_factor is required when corporate actions are enabled")
             out["adj_factor"] = pd.to_numeric(out["adj_factor"], errors="coerce")
-            if out["adj_factor"].isna().any() or (out["adj_factor"] <= 0).any():
+            if not np.isfinite(out["adj_factor"]).all() or (out["adj_factor"] <= 0).any():
                 raise ValueError("adj_factor must be positive when corporate actions are enabled")
         return out.sort_values(["date", "symbol"]).reset_index(drop=True)
 

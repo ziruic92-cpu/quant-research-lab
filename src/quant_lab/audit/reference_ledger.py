@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal, getcontext
+from decimal import Decimal, getcontext, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_EVEN
 
 import pandas as pd
 
@@ -25,6 +25,8 @@ def replay_reference_ledger(
     fills: pd.DataFrame,
     event_log: pd.DataFrame,
     raw_close_panel: pd.DataFrame,
+    *,
+    event_book: list[dict] | None = None,
 ) -> ReferenceLedgerResult:
     """Replay account state without importing the production portfolio or metrics code."""
 
@@ -36,7 +38,8 @@ def replay_reference_ledger(
     fill_rows = fills.copy()
     if not fill_rows.empty:
         fill_rows["date"] = pd.to_datetime(fill_rows["date"])
-    events = event_log.copy()
+    events = (independent_event_schedule(fills, panel, event_book)
+              if event_book is not None else event_log.copy())
     if not events.empty:
         events["date"] = pd.to_datetime(events["date"])
     else:
@@ -124,6 +127,58 @@ def replay_reference_ledger(
         positions=pd.DataFrame(position_rows, columns=["date", "symbol", "shares"]),
         fees=pd.DataFrame(fee_rows, columns=["trade_id", "date", "total_fees"]),
     )
+
+
+def independent_event_schedule(fills: pd.DataFrame, panel: pd.DataFrame, book: list[dict]) -> pd.DataFrame:
+    """Compute entitlements and shares from source terms, never engine event amounts."""
+    sessions = sorted(pd.to_datetime(panel.date).unique())
+    first = pd.Timestamp(sessions[0])
+    ids = [e['event_id'] for e in book]
+    if len(set(ids)) != len(ids):
+        raise ValueError('duplicate reference event IDs')
+    positions, entitlements, rows = {}, {}, []
+    for event in book:
+        if event['verification_status'] != 'VERIFIED':
+            raise ValueError('reference requires verified event terms')
+        if event.get('record_date') and pd.Timestamp(event['record_date']) < first:
+            entitlements[event['event_id']] = 0
+    fill_dates = pd.to_datetime(fills.date) if not fills.empty else pd.Series(dtype='datetime64[ns]')
+    for current in sessions:
+        current = pd.Timestamp(current)
+        for step, field in [('EFFECTIVE', 'factor_observation_date'), ('EX', 'ex_date'), ('PAY', 'pay_date')]:
+            for e in book:
+                cash_event = e['event_type'] == 'CASH_DISTRIBUTION'
+                if (step == 'EFFECTIVE') == cash_event or not e.get(field) or pd.Timestamp(e[field]) != current:
+                    continue
+                symbol, eid = e['symbol'], e['event_id']
+                old = positions.get(symbol, 0)
+                new, amount = old, Decimal(0)
+                if step == 'EFFECTIVE':
+                    if e['event_type'] not in {'SHARE_SPLIT', 'SHARE_MERGE', 'UNIT_CONVERSION'}:
+                        raise ValueError('unsupported independent event type')
+                    exact = Decimal(old) * _d(e['share_ratio'])
+                    rule = e['rounding_rule']
+                    rounding = {'CEIL': ROUND_CEILING, 'FLOOR': ROUND_FLOOR,
+                                'ROUND': ROUND_HALF_EVEN, 'EXACT': ROUND_HALF_EVEN}[rule]
+                    new = int(exact.to_integral_value(rounding=rounding))
+                    if rule == 'EXACT' and exact != Decimal(new):
+                        raise ValueError('nonintegral independent share event')
+                    positions[symbol] = new
+                else:
+                    amount = Decimal(entitlements[eid]) * _d(e['cash_per_share'])
+                rows.append({'date': current, 'event_id': eid, 'symbol': symbol, 'step': step,
+                             'old_shares': old, 'new_shares': new, 'cash_amount': float(amount)})
+        if not fills.empty:
+            for f in fills.loc[fill_dates == current].to_dict('records'):
+                sign = 1 if f['side'] == 'BUY' else -1
+                positions[f['symbol']] = positions.get(f['symbol'], 0) + sign * int(f['quantity'])
+        for e in book:
+            if e.get('record_date') and pd.Timestamp(e['record_date']) == current:
+                quantity = positions.get(e['symbol'], 0)
+                entitlements[e['event_id']] = quantity
+                rows.append({'date': current, 'event_id': e['event_id'], 'symbol': e['symbol'],
+                             'step': 'RECORD', 'old_shares': quantity, 'new_shares': quantity, 'cash_amount': 0.})
+    return pd.DataFrame(rows, columns=['date', 'event_id', 'symbol', 'step', 'old_shares', 'new_shares', 'cash_amount'])
 
 
 def reconcile_ledgers(primary, reference: ReferenceLedgerResult) -> dict:

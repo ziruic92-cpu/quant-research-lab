@@ -74,6 +74,35 @@ class Phase4AAccountingTest(unittest.TestCase):
         self.assertEqual(result.positions_daily.query("date == @self.dates[2]").iloc[0].shares, 200)
         self.assertAlmostEqual(result.portfolio_history.iloc[2].nav, 1.0)
 
+    def test_share_event_waits_for_verified_factor_observation_date(self):
+        panel = self.panel(
+            prices=[10, 10, 10, 5, 5, 5], factors=[1, 1, 1, 2, 2, 2]
+        )
+        event = CorporateActionEvent(
+            "DELAYED-SPLIT", "AAA", CorporateActionType.SHARE_SPLIT,
+            effective_date=self.dates[2].date(), share_ratio=2.0, rounding_rule="EXACT",
+            source="TEST", source_hash="delayed-split", verification_status="VERIFIED",
+            factor_observation_date=self.dates[3].date(),
+        )
+        result = AccountBacktestEngine(self.config()).run(
+            panel,
+            [Signal(self.dates[0].date(), "AAA", 1.0, SignalAction.BUY)],
+            [event],
+        )
+        effective_day_position = result.positions_daily.query(
+            "date == @self.dates[2]"
+        ).iloc[0]
+        observation_day_position = result.positions_daily.query(
+            "date == @self.dates[3]"
+        ).iloc[0]
+        self.assertEqual(effective_day_position.shares, 100)
+        self.assertEqual(observation_day_position.shares, 200)
+        self.assertAlmostEqual(result.portfolio_history.iloc[2].nav, 1.0)
+        self.assertAlmostEqual(result.portfolio_history.iloc[3].nav, 1.0)
+        self.assertEqual(
+            pd.Timestamp(result.event_log.iloc[0]["date"]), self.dates[3]
+        )
+
     def test_merge_preserves_economic_value(self):
         panel = self.panel(
             prices=[10, 10, 20, 20, 20, 20], factors=[1, 1, 0.5, 0.5, 0.5, 0.5]

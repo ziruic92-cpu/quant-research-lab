@@ -1,0 +1,160 @@
+{
+  "benchmark_name": "simple_strategy_benchmark_v1",
+  "benchmark_version": "1.1.0-internal-validation",
+  "engine_version": "1.1.1-audited",
+  "phase3a_dataset_id": "38cc7be1392c33c1",
+  "phase3a_content_hash": "38cc7be1392c33c1eb551e83c705ebf663f91da5464149e81fba192b9a36d45e",
+  "corporate_action_event_book": "artifacts/audit/phase4a/corporate_actions/event_book.json",
+  "feature_parameters": {
+    "momentum_lookback": 60,
+    "momentum_skip": 5,
+    "short_return_lookback": 5,
+    "trend_lookback": 120,
+    "volatility_lookback": 60,
+    "liquidity_lookback": 20,
+    "periods_per_year": 252
+  },
+  "minimum_average_amount_cny": 20000000.0,
+  "rebalance_frequency": "weekly_last_observed_session",
+  "schedule_sensitivity_offsets": [-3, -1, 0, 1, 3],
+  "parameter_sensitivity": {
+    "cross_sectional_momentum": [
+      {"label": "mom40_skip5", "momentum_lookback": 40, "momentum_skip": 5},
+      {"label": "mom60_skip5"},
+      {"label": "mom120_skip20", "momentum_lookback": 120, "momentum_skip": 20}
+    ],
+    "momentum_trend": [
+      {"label": "mom40_skip5", "momentum_lookback": 40, "momentum_skip": 5},
+      {"label": "mom60_skip5"},
+      {"label": "mom120_skip20", "momentum_lookback": 120, "momentum_skip": 20}
+    ],
+    "short_term_reversal": [
+      {"label": "reversal3", "short_return_lookback": 3},
+      {"label": "reversal5"},
+      {"label": "reversal10", "short_return_lookback": 10}
+    ],
+    "trend_strength_rotation": [
+      {"label": "sma60", "trend_lookback": 60},
+      {"label": "sma120"},
+      {"label": "sma200", "trend_lookback": 200}
+    ],
+    "low_volatility_rotation": [
+      {"label": "vol20", "volatility_lookback": 20},
+      {"label": "vol60"},
+      {"label": "vol120", "volatility_lookback": 120}
+    ],
+    "volatility_adjusted_momentum": [
+      {"label": "mom40_skip5", "momentum_lookback": 40, "momentum_skip": 5},
+      {"label": "mom60_skip5"},
+      {"label": "mom120_skip20", "momentum_lookback": 120, "momentum_skip": 20}
+    ],
+    "inverse_volatility_allocation": [
+      {"label": "vol20", "volatility_lookback": 20},
+      {"label": "vol60"},
+      {"label": "vol120", "volatility_lookback": 120}
+    ]
+  },
+  "rolling_windows": {"12m": 252, "24m": 504, "36m": 756},
+  "internal_validation": {
+    "continuous_start": "2018-01-01",
+    "continuous_end": "2023-12-31",
+    "monthly_start_horizons_years": [1, 2, 3],
+    "expanding_validation_years": [2020, 2021, 2022, 2023],
+    "universe_sensitivity": "leave_one_out",
+    "execution_sensitivity": "t_plus_1_daily_vwap",
+    "vwap_price_tolerance": 0.002,
+    "cash_benchmark_daily_return": 0.0
+  },
+  "regime_definition": {
+    "benchmark": "510300",
+    "lookback": 120,
+    "bull_threshold": 0.10,
+    "bear_threshold": -0.10
+  },
+  "strategies": [
+    {
+      "name": "cross_sectional_momentum",
+      "score": "momentum",
+      "top_n": 3,
+      "weighting": "equal_top_n",
+      "require_positive_trend": false
+    },
+    {
+      "name": "momentum_trend",
+      "score": "momentum",
+      "top_n": 3,
+      "weighting": "equal_top_n",
+      "require_positive_trend": true
+    },
+    {
+      "name": "short_term_reversal",
+      "score": "negative_short_return",
+      "top_n": 3,
+      "weighting": "equal_top_n",
+      "require_positive_trend": false
+    },
+    {
+      "name": "trend_strength_rotation",
+      "score": "trend_strength",
+      "top_n": 3,
+      "weighting": "equal_top_n",
+      "require_positive_trend": true
+    },
+    {
+      "name": "low_volatility_rotation",
+      "score": "negative_volatility",
+      "top_n": 3,
+      "weighting": "equal_top_n",
+      "require_positive_trend": false
+    },
+    {
+      "name": "volatility_adjusted_momentum",
+      "score": "volatility_adjusted_momentum",
+      "top_n": 3,
+      "weighting": "equal_top_n",
+      "require_positive_trend": false
+    },
+    {
+      "name": "inverse_volatility_allocation",
+      "score": "inverse_volatility",
+      "top_n": 10,
+      "weighting": "inverse_volatility_all",
+      "require_positive_trend": false
+    }
+  ],
+  "execution_rule": "t_plus_1_raw_open",
+  "mark_to_market": "raw_close",
+  "account": {
+    "initial_cash": 1000000.0,
+    "commission_rate": 0.0003,
+    "minimum_commission_per_order": 0.0,
+    "slippage_bps": 5.0,
+    "exchange_fee_rate": 0.0,
+    "transfer_fee_rate": 0.0,
+    "stamp_duty_rate_buy": 0.0,
+    "stamp_duty_rate_sell": 0.0,
+    "other_fee_rate": 0.0,
+    "lot_size": 100,
+    "max_volume_participation": 0.1,
+    "partial_fill_policy": "partial_cancel",
+    "liquidity_lookback": 20,
+    "periods_per_year": 252,
+    "assumption_status": "RESEARCH_ASSUMPTION"
+  },
+  "stress_account": {
+    "commission_rate": 0.0003,
+    "minimum_commission_per_order": 5.0,
+    "slippage_bps": 10.0,
+    "liquidity_penalty_bps": 20.0
+  },
+  "benchmarks": {
+    "primary": "510300",
+    "primary_initial_target_weight": 0.99,
+    "secondary": "dynamic_available_equal_weight"
+  },
+  "splits": {
+    "development": ["2018-01-01", "2021-12-31"],
+    "validation": ["2022-01-01", "2023-12-31"],
+    "holdout": ["2024-01-01", "2026-07-10"]
+  }
+}

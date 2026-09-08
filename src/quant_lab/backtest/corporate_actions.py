@@ -52,15 +52,27 @@ class CorporateActionEvent:
         if self.event_type is CorporateActionType.CASH_DISTRIBUTION:
             if not all((self.record_date, self.ex_date, self.pay_date)):
                 raise ValueError("cash distribution requires record, ex, and pay dates")
-            if self.cash_per_share is None or self.cash_per_share < 0:
+            if self.cash_per_share is None or not math.isfinite(self.cash_per_share) or self.cash_per_share < 0:
                 raise ValueError("cash distribution requires non-negative cash_per_share")
+            if not self.record_date < self.ex_date <= self.pay_date:
+                raise ValueError("cash distribution requires record < ex <= pay")
         if self.event_type in {
             CorporateActionType.SHARE_SPLIT,
             CorporateActionType.SHARE_MERGE,
             CorporateActionType.UNIT_CONVERSION,
         }:
-            if self.effective_date is None or self.share_ratio is None or self.share_ratio <= 0:
-                raise ValueError("share event requires effective_date and positive share_ratio")
+            if (
+                self.effective_date is None
+                or self.factor_observation_date is None
+                or self.share_ratio is None
+                or not math.isfinite(self.share_ratio)
+                or self.share_ratio <= 0
+            ):
+                raise ValueError(
+                    "share event requires effective_date, factor_observation_date, and positive share_ratio"
+                )
+            if self.factor_observation_date < self.effective_date:
+                raise ValueError("share-event factor_observation_date cannot precede effective_date")
             if self.rounding_rule not in {"EXACT", "ROUND", "CEIL", "FLOOR"}:
                 raise ValueError("unsupported corporate-action rounding rule")
 
@@ -97,7 +109,7 @@ def load_event_book(path: str | Path) -> list[CorporateActionEvent]:
     events = [CorporateActionEvent.from_dict(row) for row in rows]
     ids = [event.event_id for event in events]
     if len(ids) != len(set(ids)):
-        raise ValueError("duplicate corporate-action event_id")
+        raise ValueError("duplicate corporate-action execution: repeated event_id")
     return events
 
 
@@ -116,6 +128,9 @@ def adjusted_quantity(quantity: int, ratio: float, rounding_rule: str) -> int:
 
 
 def validate_event_coverage(panel: pd.DataFrame, events: list[CorporateActionEvent]) -> None:
+    ids = [e.event_id for e in events]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate corporate-action execution: repeated event_id")
     if "adj_factor" not in panel.columns:
         raise ValueError("adj_factor is required to audit corporate-action coverage")
     ordered = panel.sort_values(["symbol", "date"]).copy()
@@ -128,7 +143,9 @@ def validate_event_coverage(panel: pd.DataFrame, events: list[CorporateActionEve
     covered = {
         (event.symbol, pd.Timestamp(event.factor_observation_date))
         for event in events
-        if event.factor_observation_date is not None and event.event_type is not CorporateActionType.UNRESOLVED
+        if event.factor_observation_date is not None and event.event_type not in {
+            CorporateActionType.UNRESOLVED, CorporateActionType.OTHER
+        }
     }
     missing = [
         {"symbol": str(row.symbol), "date": pd.Timestamp(row.date).date().isoformat()}
